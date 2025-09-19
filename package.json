@@ -1,0 +1,28 @@
+{
+  "name": "expressjs_auth",
+  "version": "0.1.0",
+  "description": "Starter app with auth and express api end points",
+  "keywords": [
+    "expressjs",
+    "auth",
+    "jwt",
+    "crypto",
+    "mongodb"
+  ],
+  "license": "MIT",
+  "author": "mutahi_githinji",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "start": "nodemon app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "mongoose": "^8.18.1",
+    "passport": "^0.7.0",
+    "passport-google-oauth20": "^2.0.0",
+    "passport-jwt": "^4.0.1"
+  }
+}
