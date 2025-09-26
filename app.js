@@ -1,32 +1,41 @@
-//root file sett up for server
-//import dependencies
-import express from 'express';
-import passport from 'passport';
-import { PORT, DB_URL } from "./config/index.js";
+//jshint esversion:10
+//importing modules
+import { DB_URL, DOMAIN, SECRET_KEY, PORT } from './config/index.js';
+import express,{urlencoded} from 'express';
+import { join } from 'path';
+import  session  from "express-session";
 import { connect } from 'mongoose';
-import './config/passport.js';
-const app = express();
 
-//middlewares
-app.use(express.json());
+// Initialize express app
+const app = express();
+app.use(express.static(join(__dirname, 'public')));
+app.set('view engine', 'ejs');
+app.use(urlencoded({ extended: false }));
+
+// Session configuration
+app.use(session({
+    secret: SECRET_KEY,
+    resave: false,
+    saveUninitialized: true
+}));
+
+// Passport configuration
 app.use(passport.initialize());
 app.use(passport.session());
 
-//import routes
-import authRoutes from './routes/auth.js';
-import userRoutes from './routes/user.js';
-import postRoutes from './routes/post.js';
+//import passport config
+import './config/passport.js';
 
-//routes middleware
-app.use('/api/auth', authRoutes);
-app.use('/api/user', userRoutes);
-app.use('/api/post', postRoutes);
+// Routes
+app.use('/', require('./server/routes/index.js'));
+app.use('/auth', require('./server/routes/auth.js'));
 
-//server listening
-connect(DB_URL).then((err) => {
-    if (err) console.log(err);
-    else console.log("Connected to DB");
-    app.listen(PORT, () => {
-        console.log(`Server is running on port ${PORT}`);
-    });
-});
+// Connect to MongoDB
+connect(DB_URL)
+    .then(() => {
+        console.log('Connected to DB');
+
+        // Start the server
+        app.listen(PORT, () => console.log(`Server is running on ${DOMAIN}:${PORT}`)); 
+    })
+    .catch(err => console.error('Could not connect to DB...', err));

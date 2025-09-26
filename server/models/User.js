@@ -1,34 +1,51 @@
-import { Schema, model } from "mongoose";
+//jshint esversion:10
+//importing dependencies
+import { model, Schema } from "mongoose";
+import mongodbErrorHandler from "mongoose-mongodb-errors";
+import passportLocalMongoose from "passport-local-mongoose";
 
+//user schema
 const userSchema = new Schema({
     username: {
         type: String,
         required: true,
-        unique: true
-    },
-    email: {
-        type: String,
-        required: true,
-        unique: true
+        unique: true,
+        lowercase: true,
+        trim: true
     },
     password: {
         type: String,
         required: true
     },
-    googleId: {
+    verificationToken: {
         type: String,
-        unique: true,
-        sparse: true
+        default: ""
+    },
+    isVerified: {
+        type: Boolean,
+        default: false
+    },
+    resetPasswordToken: {
+        type: String,
+        default: ""
+    },
+    userAccessToken: {
+        type: String,
+        default: ""
     },
     createdAt: {
-        type: Date,
-        default: Date.now
+        type: Date, default: Date.now
     },
     updatedAt: {
-        type: Date,
-        default: Date.now
+        type: Date, default: Date.now
     }
 });
 
-const User = model("User", userSchema);
-export default User;
+//plugin to handle unique constraint errors
+userSchema.plugin(mongodbErrorHandler);
+
+//plugin to handle password hashing and salting
+userSchema.plugin(passportLocalMongoose, { usernameField: 'username' });
+
+//export user model
+export default model('User', userSchema);
