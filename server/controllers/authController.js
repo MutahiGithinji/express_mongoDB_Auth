@@ -1,22 +1,22 @@
 //jshint esversion:10
 //import dependencies
-import { authenticate } from "passport";
+import pasport from "passport";
 import cypto from "crypto";
 import jwt from "jsonwebtoken";
-import myAppMailer from "../config/nodemailer.js";
+import myAppMailer from "../../config/controls.js";
 import { body, validationResult } from "express-validator";
 
 //import user model
 import User from '../models/User.js';
 
 //configure validation rules
-exports.validateRegistration = [
+export const validateRegistration = [
     body('username').notEmpty().trim().escape().isEmail().withMessage('Enter a valid email address.').normalizeEmail(),
     body('password').notEmpty().trim().escape().isLength({ min: 6 }).withMessage('Password must be at least 6 characters long.'),
 ];
 
 //register controller
-exports.registerAppUser = async (req, res) => {
+export async function registerAppUser(req, res) {
     //check for validation errors
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
@@ -69,7 +69,7 @@ exports.registerAppUser = async (req, res) => {
 }
 
 //email verification 
-exports.verifyAppUserEmail = async (req, res) => {
+export async function verifyAppUserEmail (req, res) {
     //return variables 
     let success = false;
     let message = '';
@@ -119,7 +119,7 @@ exports.verifyAppUserEmail = async (req, res) => {
 }
 
 //login controller
-exports.loginAppUser = async (req, res) => { 
+export async function loginAppUser(req, res) { 
     //extract username and password from request body
     const { username} = req.body;
     
@@ -153,7 +153,7 @@ exports.loginAppUser = async (req, res) => {
         }
         
         //no error : use passport local strategy to authenticate user
-        authenticate('local')(req, res, () => {
+        pasport.authenticate('local')(req, res, () => {
             //authentication successful: save user and return success response
             user.save();
             return res.json({ success: true, message: 'Login successful.', token: accessToken });
@@ -162,13 +162,13 @@ exports.loginAppUser = async (req, res) => {
 };
 
 //reset password controller
-exports.resetPassword = (req, res) => { };
+export async function resetPassword(req, res){ };
 
 //new password controller
-exports.setNewPassword = (req, res) => { };
+export async function setNewPassword(req, res) { };
 
 //logout controller
-exports.logoutAppUser = (req, res) => {
+export async function logoutAppUser(req, res) {
     req.logout((err) => {
         if (err) { return next(err); }
         res.redirect('/');
