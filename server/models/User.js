@@ -6,6 +6,13 @@ import passportLocalMongoose from "passport-local-mongoose";
 
 //user schema
 const userSchema = new Schema({
+    profileName: {
+        type: String,
+        required: true,
+        unique: true,
+        lowercase: true,
+        trim: true
+    },
     username: {
         type: String,
         required: true,
@@ -13,10 +20,7 @@ const userSchema = new Schema({
         lowercase: true,
         trim: true
     },
-    password: {
-        type: String,
-        required: true
-    },
+    password: String,
     verificationToken: {
         type: String,
         default: ""
@@ -41,11 +45,12 @@ const userSchema = new Schema({
     }
 });
 
-//plugin to handle unique constraint errors
-userSchema.plugin(mongodbErrorHandler);
-
 //plugin to handle password hashing and salting
 userSchema.plugin(passportLocalMongoose, { usernameField: 'username' });
 
+//plugin to handle unique constraint errors
+userSchema.plugin(mongodbErrorHandler);
+
 //export user model
 export default model('User', userSchema);
+

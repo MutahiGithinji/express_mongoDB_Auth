@@ -5,14 +5,14 @@ import express from 'express';
 //import controllers
 
 //import user model
-import User from '../models/User.js';
+// import User from '../models/User.js';
 
 //configure router
 const router = express.Router();
 
 //home route
 router.get('/', (req, res) => {
-    res.render('home');
+    res.render('dashboard');
 });
 
 //export router

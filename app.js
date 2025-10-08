@@ -18,6 +18,7 @@ const app = express();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
+//configure app to use path
 app.use(express.static(join(__dirname, 'public')));
 app.set('view engine', 'ejs');
 app.use(urlencoded({ extended: false }));

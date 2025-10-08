@@ -5,10 +5,71 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Sign Up</title>
+        <link rel="stylesheet" href="/css/auth.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+            integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+            crossorigin="anonymous" referrerpolicy="no-referrer" />
+
     </head>
 
     <body>
-        <h1>Signup page</h1>
+        <section class="form-container">
+            <form action="" method="post" id="signUpForm" novalidate>
+                <fieldset>
+                    <legend>login credentials</legend>
+                    <div class="single-field">
+                        <label for="profileName">Profile Name:</label>
+                        <input class="form-input" type="text" name="profileName" id="profileName"
+                            placeholder="preferrably one word : JohnDoe / JaneDoe" maxlength="15" required>
+                        <i class="fas fa-check-circle"></i>
+                        <i class="fas fa-exclamation-circle"></i>
+                        <small>error message</small>
+                    </div>
+                    <div class="single-field">
+                        <label for="username">Email / Username:</label>
+                        <input class="form-input" type="username" name="username" id="username"
+                            placeholder="example@email.com" required>
+                        <i class="fas fa-check-circle"></i>
+                        <i class="fas fa-exclamation-circle"></i>
+                        <small>error message</small>
+                    </div>
+                    <div class="single-field">
+                        <label for="password">Password:</label>
+                        <input class="form-input" type="password" name="password" id="password"
+                            placeholder="min 6 characters" required>
+                        <i class="fas fa-check-circle"></i>
+                        <i class="fas fa-exclamation-circle"></i>
+                        <small>error message</small>
+                    </div>
+                    <div class="single-field">
+                        <label for="confirmPassword">Confirm Password:</label>
+                        <input class="form-input" type="password" name="confirmPassword" id="confirmPassword"
+                            placeholder="retype password" required>
+                        <i class="fas fa-check-circle"></i>
+                        <i class="fas fa-exclamation-circle"></i>
+                        <small>error message</small>
+                    </div>
+                    <input class="submit-btn" type="submit" id="signUpBtn" value="Register" />
+                    <p>Already have an account? <a href="/sign_in">Sign In</a></p>
+                </fieldset>
+                <fieldset>
+                    <legend>or</legend>
+                    <div class="google-sign-up">
+                        <button id="google-sign-up-btn" type="button">
+                            <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google logo">
+                            Sign up with Google
+                        </button>
+                    </div>
+                </fieldset>
+            </form>
+        </section>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/js/all.min.js"
+            integrity="sha512-6BTOlkauINO65nLhXhthZMtepgJSghyimIalb+crKRPhvhmsCdnIuGcVbR5/aQY2A+260iC1OPy1oCdB6pSSwQ=="
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+            integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <script src="/js/sign_up.js"></script>
     </body>
 
 </html>

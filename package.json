@@ -15,7 +15,8 @@
   "main": "app.js",
   "scripts": {
     "start": "nodemon app.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "gulp": "gulp"
   },
   "dependencies": {
     "axios": "^1.12.2",
@@ -37,6 +38,9 @@
     "passport-session": "^1.0.2"
   },
   "devDependencies": {
-    "nodemon": "^3.1.10"
+    "gulp": "^5.0.1",
+    "gulp-sass": "^6.0.1",
+    "nodemon": "^3.1.10",
+    "sass": "^1.93.2"
   }
 }

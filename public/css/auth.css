@@ -1,0 +1,130 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #FAF7F3;
+  font-family: Arial, Helvetica, sans-serif;
+}
+body .form-container {
+  background-color: #F0E4D3;
+  margin: 10vh auto;
+  padding: 30px;
+  width: 50vw;
+}
+body .form-container fieldset {
+  border: 2px solid #FAF7F3;
+  padding: 20px;
+}
+body .form-container fieldset legend {
+  color: #D9A299;
+  padding: 0 10px;
+}
+body .form-container fieldset .single-field {
+  padding-bottom: 15px;
+  position: relative;
+}
+body .form-container fieldset .single-field label {
+  color: #333;
+  display: block;
+  margin: 15px 0 5px;
+}
+body .form-container fieldset .single-field .form-input {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  padding: 10px;
+  width: 100%;
+}
+body .form-container fieldset .single-field .form-input::placeholder {
+  color: #ccc;
+  font-style: italic;
+}
+body .form-container fieldset .single-field .fa-circle-check,
+body .form-container fieldset .single-field .fa-circle-exclamation {
+  position: absolute;
+  right: 10px;
+  top: 45px;
+  visibility: hidden;
+}
+body .form-container fieldset .single-field small {
+  bottom: 0;
+  color: red;
+  font-size: 12px;
+  left: 0;
+  position: absolute;
+  visibility: hidden;
+}
+body .form-container fieldset .single-field.success .form-input {
+  border-color: green;
+}
+body .form-container fieldset .single-field.success i.fa-check-circle {
+  color: green;
+  visibility: visible;
+}
+body .form-container fieldset .single-field.error .form-input {
+  border-color: red;
+}
+body .form-container fieldset .single-field.error i.fa-exclamation-circle {
+  color: red;
+  visibility: visible;
+}
+body .form-container fieldset .single-field.error small {
+  visibility: visible;
+}
+body .form-container fieldset .submit-btn {
+  background-color: #D9A299;
+  border: 1px solid #D9A299;
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+  margin-top: 15px;
+  padding: 10px 15px;
+}
+body .form-container fieldset .submit-btn:hover {
+  background-color: #F0E4D3;
+  border: 1px solid #D9A299;
+  color: #A0522D;
+}
+body .form-container fieldset p {
+  color: #333;
+  margin: 15px auto;
+  width: fit-content;
+}
+body .form-container fieldset a {
+  color: #D9A299;
+  text-decoration: none;
+}
+body .form-container fieldset a:hover {
+  color: #A0522D;
+  text-decoration: underline;
+}
+body .form-container fieldset .google-sign-up {
+  align-items: center;
+  display: flex;
+  margin: auto;
+  width: fit-content;
+}
+body .form-container fieldset .google-sign-up button {
+  background-color: #fff;
+  border: 1px solid #D9A299;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 240px;
+  height: 50px;
+  border-radius: 4px;
+  color: #D9A299;
+}
+body .form-container fieldset .google-sign-up button:hover {
+  background-color: #F0E4D3;
+  border: 1px solid #D9A299;
+  color: #A0522D;
+  cursor: pointer;
+}
+body .form-container fieldset .google-sign-up img {
+  height: 24px;
+  margin-right: 10px;
+  width: 24px;
+}
