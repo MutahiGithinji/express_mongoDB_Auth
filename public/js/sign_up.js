@@ -105,7 +105,6 @@ password.addEventListener("keydown", (e) => {
         //when password is changed after confirm password has been typed
         if (confirmPassword.value.trim() != "") {
             confirmPassword.value = "";
-            confirmPassword.reset;
             console.log(confirmPassword.value);
             clearIndicators(confirmPassword);
             isValidForm();
@@ -199,9 +198,9 @@ form.addEventListener("submit", (e) => {
                     //reset form
                     form.reset();
                     //clear success classes
-                    formControls.forEach((formControl) => {
+                    for (const formControl of formControls) {
                         formControl.classList.remove("success");
-                    });
+                    }
 
                     //debug
                     console.log("form submitted successfully...");
@@ -242,7 +241,7 @@ function isValidForm() {
         if (password.value.trim() === confirmPassword.value.trim()) {
 
             //check if any fields have arrors
-            formControls.forEach((formControl) => {
+            for (const formControl of formControls) {
                 if(formControl.classList.contains("error")){
                     //debug
                     console.log("form errors detected...");
@@ -251,7 +250,7 @@ function isValidForm() {
                     submitBtn.classList.remove("hidden");
                     console.log("no errors detected...");
                 }
-            });
+            }
         } else {
             isFormValid = false;
             submitBtn.classList.add("hidden");
@@ -307,13 +306,13 @@ function clearIndicators(input){
 
 //function to close the modal and reset the form
 modal.addEventListener("click", () => { 
-     formControls.forEach((formControl) => {
+     for (const formControl of formControls) {
         if(formControl.classList.contains("error")){
             formControl.classList.remove("error")
         } else {
             formControl.classList.remove("success");
         }
-    });
+    }
     submitBtn.disabled = true;
     isFormValid = false;
     form.reset();

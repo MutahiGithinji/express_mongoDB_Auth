@@ -1,7 +1,7 @@
 //jshint esversion:10
 //import dependencies
 import passport from "passport";
-import cypto from "crypto";
+import cypto from "node:crypto";
 import jwt from "jsonwebtoken";
 import myAppControls from "../../config/controls.js";
 import { body, validationResult } from "express-validator";
@@ -108,12 +108,12 @@ async function registerAppUser(req, res) {
 
                     //return success response
                         res.json({ success: true, message: 'Registration successful. A verification email has been sent to your email address.' });
-                }).catch((emailErr) => {
-                    throw emailErr;
+                }).catch((error) => {
+                    throw error;
                 });
-            } catch (emailErr) {
+            } catch (error) {
                 //error sending email : log and return error
-                console.error(emailErr);
+                console.error(error);
 
                 //delete the created user as email sending failed
                 User.deleteOne({ _id: user._id }, (delErr) => {
