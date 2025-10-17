@@ -1,130 +1,178 @@
+@import url("https://fonts.googleapis.com/css2?family=Pacifico&family=Quintessential&display=swap");
 * {
   margin: 0;
   padding: 0;
+  font-family: "Quintessential", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+p {
+  color: #E7F2EF;
+}
+
+.hidden {
+  visibility: hidden;
 }
 
 body {
-  background-color: #FAF7F3;
+  background-color: #19183B;
+  display: grid;
   font-family: Arial, Helvetica, sans-serif;
+  height: 100vh;
+  place-items: center;
+  position: relative;
 }
-body .form-container {
-  background-color: #F0E4D3;
-  margin: 10vh auto;
+body #form-container {
+  background-color: #708993;
+  border-radius: 4px;
   padding: 30px;
-  width: 50vw;
+  width: 30vw;
 }
-body .form-container fieldset {
-  border: 2px solid #FAF7F3;
+body #form-container fieldset {
+  border: 2px solid #A1C2BD;
   padding: 20px;
 }
-body .form-container fieldset legend {
-  color: #D9A299;
-  padding: 0 10px;
+body #form-container fieldset legend {
+  font-size: 1.2rem;
+  color: #19183B;
+  padding: 10px;
 }
-body .form-container fieldset .single-field {
+body #form-container fieldset .single-field {
   padding-bottom: 15px;
   position: relative;
 }
-body .form-container fieldset .single-field label {
-  color: #333;
+body #form-container fieldset .single-field label {
+  font-size: 1.1rem;
+  color: #E7F2EF;
   display: block;
   margin: 15px 0 5px;
 }
-body .form-container fieldset .single-field .form-input {
+body #form-container fieldset .single-field .form-input {
   border: 1px solid #ccc;
   border-radius: 4px;
   box-sizing: border-box;
-  padding: 10px;
+  height: 40px;
+  margin: 3px 0;
+  padding: 5px;
   width: 100%;
 }
-body .form-container fieldset .single-field .form-input::placeholder {
+body #form-container fieldset .single-field .form-input::placeholder {
   color: #ccc;
   font-style: italic;
 }
-body .form-container fieldset .single-field .fa-circle-check,
-body .form-container fieldset .single-field .fa-circle-exclamation {
+body #form-container fieldset .single-field .success-icon {
   position: absolute;
   right: 10px;
-  top: 45px;
+  top: 50px;
   visibility: hidden;
 }
-body .form-container fieldset .single-field small {
+body #form-container fieldset .single-field .error-icon {
+  position: absolute;
+  right: 10px;
+  top: 50px;
+  visibility: hidden;
+}
+body #form-container fieldset .single-field small {
   bottom: 0;
-  color: red;
-  font-size: 12px;
+  color: #af0a0a;
   left: 0;
   position: absolute;
   visibility: hidden;
 }
-body .form-container fieldset .single-field.success .form-input {
-  border-color: green;
+body #form-container fieldset .success .form-input {
+  border: 2px solid green;
 }
-body .form-container fieldset .single-field.success i.fa-check-circle {
+body #form-container fieldset .success .success-icon {
+  position: absolute;
+  right: 10px;
+  top: 40px;
   color: green;
   visibility: visible;
 }
-body .form-container fieldset .single-field.error .form-input {
-  border-color: red;
+body #form-container fieldset .error .form-input {
+  border: 2px solid #af0a0a;
 }
-body .form-container fieldset .single-field.error i.fa-exclamation-circle {
-  color: red;
+body #form-container fieldset .error .error-icon {
+  position: absolute;
+  right: 10px;
+  top: 40px;
+  color: #af0a0a;
   visibility: visible;
 }
-body .form-container fieldset .single-field.error small {
+body #form-container fieldset .error small {
   visibility: visible;
 }
-body .form-container fieldset .submit-btn {
-  background-color: #D9A299;
-  border: 1px solid #D9A299;
+body #form-container fieldset .submit-btn {
+  background-color: #19183B;
+  border: 1px solid #E7F2EF;
   border-radius: 4px;
-  color: white;
+  color: #E7F2EF;
   cursor: pointer;
   margin-top: 15px;
   padding: 10px 15px;
 }
-body .form-container fieldset .submit-btn:hover {
-  background-color: #F0E4D3;
-  border: 1px solid #D9A299;
-  color: #A0522D;
+body #form-container fieldset .submit-btn:hover {
+  background-color: #E7F2EF;
+  border: 1px solid #19183B;
+  color: #19183B;
 }
-body .form-container fieldset p {
-  color: #333;
+body #form-container fieldset p {
   margin: 15px auto;
   width: fit-content;
 }
-body .form-container fieldset a {
-  color: #D9A299;
+body #form-container fieldset a {
+  color: #19183B;
   text-decoration: none;
+  margin-left: 5px;
 }
-body .form-container fieldset a:hover {
-  color: #A0522D;
+body #form-container fieldset a:hover {
+  color: #A1C2BD;
   text-decoration: underline;
 }
-body .form-container fieldset .google-sign-up {
+body #form-container fieldset .google-sign-up {
   align-items: center;
   display: flex;
   margin: auto;
   width: fit-content;
 }
-body .form-container fieldset .google-sign-up button {
+body #form-container fieldset .google-sign-up button {
+  align-items: center;
   background-color: #fff;
   border: 1px solid #D9A299;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 240px;
-  height: 50px;
   border-radius: 4px;
   color: #D9A299;
+  display: flex;
+  font-size: 1rem;
+  height: 50px;
+  justify-content: center;
+  width: 240px;
 }
-body .form-container fieldset .google-sign-up button:hover {
+body #form-container fieldset .google-sign-up button:hover {
   background-color: #F0E4D3;
   border: 1px solid #D9A299;
   color: #A0522D;
   cursor: pointer;
 }
-body .form-container fieldset .google-sign-up img {
+body #form-container fieldset .google-sign-up img {
   height: 24px;
   margin-right: 10px;
   width: 24px;
+}
+body #modal {
+  background-color: rgba(0, 0, 0, 0.8862745098);
+  display: grid;
+  height: 100vh;
+  place-items: center;
+  position: absolute;
+  width: 100vw;
+}
+body #modal #cap {
+  bottom: 10px;
+  color: #D9A299;
+  position: absolute;
+}
+body #modal #error-message {
+  color: #fff;
+  font-size: 2rem;
 }

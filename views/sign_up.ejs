@@ -4,7 +4,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Sign Up</title>
+        <title>AUTHAPP | Sign Up</title>
         <link rel="stylesheet" href="/css/auth.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
             integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
@@ -13,44 +13,44 @@
     </head>
 
     <body>
-        <section class="form-container">
+        <section id="form-container">
             <form action="" method="post" id="signUpForm" novalidate>
                 <fieldset>
                     <legend>login credentials</legend>
                     <div class="single-field">
                         <label for="profileName">Profile Name:</label>
                         <input class="form-input" type="text" name="profileName" id="profileName"
-                            placeholder="preferrably one word : JohnDoe / JaneDoe" maxlength="15" required>
-                        <i class="fas fa-check-circle"></i>
-                        <i class="fas fa-exclamation-circle"></i>
-                        <small>error message</small>
+                            placeholder="preferably one word : JohnDoe / JaneDoe" maxlength="15" required>
+                        <i class="fas fa-check-circle success-icon"></i>
+                        <i class="fas fa-exclamation-circle error-icon"></i>
+                        <small></small>
                     </div>
                     <div class="single-field">
-                        <label for="username">Email / Username:</label>
+                        <label for="username">Email:</label>
                         <input class="form-input" type="username" name="username" id="username"
                             placeholder="example@email.com" required>
-                        <i class="fas fa-check-circle"></i>
-                        <i class="fas fa-exclamation-circle"></i>
-                        <small>error message</small>
+                        <i class="fas fa-check-circle success-icon"></i>
+                        <i class="fas fa-exclamation-circle error-icon"></i>
+                        <small></small>
                     </div>
                     <div class="single-field">
                         <label for="password">Password:</label>
                         <input class="form-input" type="password" name="password" id="password"
-                            placeholder="min 6 characters" required>
-                        <i class="fas fa-check-circle"></i>
-                        <i class="fas fa-exclamation-circle"></i>
-                        <small>error message</small>
+                            placeholder="a minimum of 6 characters" required>
+                        <i class="fas fa-check-circle success-icon"></i>
+                        <i class="fas fa-exclamation-circle error-icon"></i>
+                        <small></small>
                     </div>
                     <div class="single-field">
                         <label for="confirmPassword">Confirm Password:</label>
                         <input class="form-input" type="password" name="confirmPassword" id="confirmPassword"
                             placeholder="retype password" required>
-                        <i class="fas fa-check-circle"></i>
-                        <i class="fas fa-exclamation-circle"></i>
-                        <small>error message</small>
+                        <i class="fas fa-check-circle success-icon"></i>
+                        <i class="fas fa-exclamation-circle error-icon"></i>
+                        <small></small>
                     </div>
-                    <input class="submit-btn" type="submit" id="signUpBtn" value="Register" />
-                    <p>Already have an account? <a href="/sign_in">Sign In</a></p>
+                    <input class="submit-btn hidden" type="submit" id="signUpBtn" value="Register" />
+                    <p>Already have an account? <a href="/auth/sign_in">Sign In</a></p>
                 </fieldset>
                 <fieldset>
                     <legend>or</legend>
@@ -62,6 +62,15 @@
                     </div>
                 </fieldset>
             </form>
+
+        </section>
+        <section id="modal" class="hidden">
+            <img src="/assets/imgs/infinity_loader.gif" alt="loader">
+            <p id="cap">Loader gif by <a
+                    href="https://pixabay.com/users/hve56-19607712/?utm_source=link-attribution&utm_medium=referral&utm_campaign=animation&utm_content=16570">Hans
+                    Etholen</a> from <a
+                    href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=animation&utm_content=16570">Pixabay</a>
+            </p>
         </section>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/js/all.min.js"
             integrity="sha512-6BTOlkauINO65nLhXhthZMtepgJSghyimIalb+crKRPhvhmsCdnIuGcVbR5/aQY2A+260iC1OPy1oCdB6pSSwQ=="

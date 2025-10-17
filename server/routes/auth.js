@@ -14,12 +14,12 @@ router.route('/sign_up')
     .post(authController.validate(authController.validateRegistration),authController.registerAppUser);
     
 //email verification route
-router.get('/verify/:token', authController.verifyAppUserEmail);
+router.route('/verify/:token').get(authController.verifyAppUserEmail);
 
 //login route
-router.route('/log_in')
-    .get((req, res) => res.render('log_in'))
-    .post(authController.loginAppUser);
+router.route('/sign_in')
+    .get((req, res) => res.render('sign_in'))
+    .post(authController.signInAppUser);
 
 //reset password route
 router.route('/reset_password')

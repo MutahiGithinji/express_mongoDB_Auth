@@ -1,10 +1,11 @@
 //jshint esversion:10
 //import dependencies
-import pasport from "passport";
+import passport from "passport";
 import cypto from "crypto";
 import jwt from "jsonwebtoken";
-import myAppMailer from "../../config/controls.js";
+import myAppControls from "../../config/controls.js";
 import { body, validationResult } from "express-validator";
+import { JWT_SECRET, NODE_ENV } from "../../config/index.js";
 
 //import user model
 import User from '../models/User.js';
@@ -41,7 +42,8 @@ async function registerAppUser(req, res) {
         console.log("----------Backend validation----------");
         console.log("Validation errors:", errors.array());
 
-        return res.status(400).json({  success: false, message: errors.array()[0].msg });
+        res.json({ success: false, message: errors.array()[0].msg });
+        return;
     }
     
     //debug
@@ -57,7 +59,8 @@ async function registerAppUser(req, res) {
         if (existingUser) {
             //debug
             console.log("User already exists with username:", username);
-            return res.status(400).json({success: false, message: 'A user with the given username already exists.' });
+            res.json({ success: false, message: 'A user with the given username already exists. Try using a different one.' });
+            return;
         }
 
         //debug
@@ -76,17 +79,24 @@ async function registerAppUser(req, res) {
         User.register(newUser, password, async (err, user) => {
             //check for registration error
             if (err) {
+                let {code,keyValue} = err.errorResponse
+                let message;
                 //debug
                 console.log("Error registering user...");
 
                 //server error : log and return error
+                if (code === 11000) {
+                    message = `The value given ${keyValue} already exists.`;
+                } else {
+                    message = "The was a server error and the operation was not completed. Try again later."
+                }
                 console.error(err);
-                return res.status(500).json({ success: false, message: 'Error registering user. Please try again later.' });
+                return res.json({ success: false, message: message });
             }
 
             //no error : send username/ email verification email
             try {
-                await myAppMailer.registrationMail(user, token).then(
+                await myAppControls.registrationMail(user, token).then(
                     (result) => {
                         
                         //email sent successfully : return success response
@@ -120,108 +130,138 @@ async function registerAppUser(req, res) {
     } catch (err) {
         //server error : log and return error
         console.error(err);
-        res.status(500).json({success: false, message: 'Server error. Please try again later.'});
+        res.json({success: false, message: 'Server error. Please try again later.'});
     }
 }
 
 //email verification 
 async function verifyAppUserEmail(req, res) {
-    //debug
-        console.log("----------verification route----------");
-        console.log(req.params);
-
-    //return variables 
-    let success = false;
-    let message = '';
-
     //check if token is provided
+    //debug
+    console.log("----------verification route----------");
+    console.log(req.params);
     if (!req.params.token) {
-        res.render("verfy",{success: success, message: 'Invalid or expired verification link. Please register again.'});
+        res.render("verify_email",{success: false, message: 'Invalid or expired verification link. Please register again.'});
         return;
     }
 
     //find user with the verification token
+    //debug
+    console.log("checking if token exists...");
     try {
-        
         const fetchedUser = await User.findOne({ verificationToken: req.params.token });
 
-         //no user found with the token
-    if (!fetchedUser) {
-        message = 'Invalid or expired verification link. Please register again.';
-        //render verification result page
-        res.render("verfied", { success: success, message: message });
-        return;
-    }
-        
-    //User found : verify email
-    if(fetchedUser.isVerified) {
-        message = 'Email already verified. You can now log in.';
-        success = true;
-        res.render("verfied",{success: success, message: message});
-        return;
-    }
-        
-    //verify email, clear token and save fetchedUser
-    fetchedUser.isVerified = true;
-    fetchedUser.verificationToken = '';
-    await fetchedUser.save((saveErr) => {
-        if(saveErr) {
-            console.error(saveErr);
-            message = 'Error verifying email. Please try again later.';
-        } else {
-            success = true;
-            message = 'Email verified successfully. You can now log in.';
+        //no user found with the token
+        if (!fetchedUser) {
+            //render verification result page
+            //debug
+            console.log("User with this token does not exist...");
+            res.render("verify_email", { success: false, message: 'Invalid or expired verification link. Please register again.' });
+            return;
         }
-        //render verification result page
-        res.render("verfied",{success: success, message: message});
-    });
+
+        //User found : verify email
+        if (fetchedUser.isVerified) {
+            //debug
+            console.log("Bug ==> User verified but token not deleted");
+            res.render("verify_email",{success: true, message: 'Email already verified. Proceed to log in page'});
+            return;
+        }
+
+        //debug
+        console.log("token does exist...");
+        
+        //verify email: clear token and save fetchedUser
+        try {
+            //debug
+            console.log("updating user token and verifying...");
+            
+            const newUser = await User.findOneAndUpdate(
+                { username: fetchedUser.username },
+                { isVerified: true, verificationToken: "", updatedAt : Date.now()},
+                {new: true}
+            );
+
+            //debug
+            console.log("user updated...");
+            console.log(newUser);
+            
+            //if update failed : try updating again
+            if (newUser.verificationToken != "") {
+                //debug
+                console.log("first update failed: second update attempt ");
+                await User.findOneAndUpdate(
+                    { username: fetchedUser.username },
+                    { verificationToken: "" },
+                    {new: true}
+                );
+            }
+
+            //render verification result page
+            res.render("verify_email",{success: true, message: 'Email verified successfully.'});
+            
+        } catch (error) {
+            //update error
+            console.error(error);
+            res.render('verify_email',{success: false, message: 'Database error. If you cannot log into your account, kindly check your connection and try again'});
+        }
     } catch (error) {
         //server error : log and return error
-        console.error(err);
-        res.status(500).json({success: false, message: 'Server error. Please try again later.'});
+        console.error(error);
+        res.render('verify_email',{success: false, message: 'Server error. Please try again later.'});
     }
 }
 
 //login controller
-async function loginAppUser(req, res) { 
+async function signInAppUser(req, res) { 
+    //debug
+    console.log("----------sign in route----------");
+    console.log(req.body);
+
     //extract username and password from request body
     const { username} = req.body;
     
     //check if user exists
-    const user = await User.findOne({ username: username });
+    const foundUser = await User.findOne({ username: username });
 
     //user doesn't exist : return error
-    if (!user) {
-        return res.status(400).json({ success: false, message: 'No user found with the given username.' });
+    if (!foundUser) {
+        //debug
+        console.log("user does not exist..");
+        return res.json({ success: false, message: 'No user found with the given username.' });
     }
 
     //user exists but email not verified : return error
-    if (!user.isVerified) {
-        return res.status(400).json({ success: false, message: 'Email not verified. Please verify your email before logging in.' });
+    if (!foundUser.isVerified) {
+        //debug
+        console.log("foundUser is not verified...");
+        console.log(foundUser);
+        return res.json({ success: false, message: 'Email not verified. Please verify your email before logging in.' });
     }
 
     //user exists and email verified : generate JWT token and set in HTTP-only cookie
-    let accessToken = jwt.sign({ id: user._id, username: user.username }, process.env.JWT_SECRET, { expiresIn: '1h' });
-    res.cookie('accessToken', accessToken, { httpOnly: true, secure: process.env.NODE_ENV === 'production' });
+    let accessToken = jwt.sign({ id: foundUser._id, username: foundUser.username }, JWT_SECRET, { expiresIn: '1h' });
+    res.cookie('accessToken', accessToken, { httpOnly: true, secure: NODE_ENV === 'production' });
 
     //set token in user document
-    user.userAccessToken = accessToken;
+    foundUser.userAccessToken = accessToken;
+    //debug
+    console.log("access token set on user...");
+    console.log(foundUser);
     
-    //login user using passport
-    req.login(user, (err) => {
-        //check for login error
-        if (err) {
-            
-            console.error(err);
-            return res.status(500).json({ success: false, message: 'Error logging in. Please try again later.' });
-        }
+    console.log("authenticating and logging in user...");
+    //no error : use passport local strategy to authenticate foundUser
+    passport.authenticate('local')(req, res, () => {
+        //authentication successful: save foundUser and return success response
+        //debug
+        console.log("user authenticated successfully...");
+        console.log(req.user);
         
-        //no error : use passport local strategy to authenticate user
-        pasport.authenticate('local')(req, res, () => {
-            //authentication successful: save user and return success response
-            user.save();
-            return res.json({ success: true, message: 'Login successful.', token: accessToken });
-        });
+        //debug
+        console.log("save new user...");
+        console.log(foundUser);
+        foundUser.save();
+        res.json({ success: true, message: 'Login successful.', token: accessToken});
     });
 };
 
@@ -239,5 +279,4 @@ async function logoutAppUser(req, res) {
     });
 };
 
-
-export default {validate, validateRegistration, registerAppUser, verifyAppUserEmail, loginAppUser, resetPassword, setNewPassword, logoutAppUser};
+export default {validate, validateRegistration, registerAppUser, verifyAppUserEmail, signInAppUser, resetPassword, setNewPassword, logoutAppUser};

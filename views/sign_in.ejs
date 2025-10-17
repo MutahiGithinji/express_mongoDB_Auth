@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>AUTHAPP | Sign In Page</title>
+        <link rel="stylesheet" href="/css/auth.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+            integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+            crossorigin="anonymous" referrerpolicy="no-referrer" />
+    </head>
+
+    <body>
+        <section id="form-container">
+            <form action="" method="POST" id="signInForm" novalidate>
+                <fieldset>
+                    <legend>sign in credentials</legend>
+                    <div class="single-field">
+                        <label for="username">Email / Username:</label>
+                        <input class="form-input" type="username" name="username" id="username"
+                            placeholder="example@email.com" required>
+                        <i class="fas fa-check-circle success-icon"></i>
+                        <i class="fas fa-exclamation-circle error-icon"></i>
+                        <small></small>
+                    </div>
+                    <div class="single-field">
+                        <label for="password">Password:</label>
+                        <input class="form-input" type="password" name="password" id="password" required>
+                        <i class="fas fa-check-circle success-icon"></i>
+                        <i class="fas fa-exclamation-circle error-icon"></i>
+                        <small></small>
+                    </div>
+                    <input class="submit-btn" type="submit" id="signInBtn" value="sign in" />
+                </fieldset>
+                <fieldset>
+                    <legend>or</legend>
+                    <div class="google-sign-up">
+                        <button id="google-sign-up-btn" type="button">
+                            <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google logo">
+                            sign in with Google
+                        </button>
+                    </div>
+                </fieldset>
+            </form>
+        </section>
+        <section id="modal" class="hidden">
+            <img src="/assets/imgs/infinity_loader.gif" alt="loader">
+            <p id="cap">Loader gif by <a
+                    href="https://pixabay.com/users/hve56-19607712/?utm_source=link-attribution&utm_medium=referral&utm_campaign=animation&utm_content=16570">Hans
+                    Etholen</a> from <a
+                    href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=animation&utm_content=16570">Pixabay</a>
+            </p>
+        </section>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/js/all.min.js"
+            integrity="sha512-6BTOlkauINO65nLhXhthZMtepgJSghyimIalb+crKRPhvhmsCdnIuGcVbR5/aQY2A+260iC1OPy1oCdB6pSSwQ=="
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+            integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <script src="/js/sign_in.js"></script>
+    </body>
+
+</html>
