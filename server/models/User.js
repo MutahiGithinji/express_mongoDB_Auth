@@ -30,10 +30,6 @@ const userSchema = new Schema({
         type: String,
         default: ""
     },
-    userAccessToken: {
-        type: String,
-        default: ""
-    },
     createdAt: {
         type: Date, default: Date.now
     },

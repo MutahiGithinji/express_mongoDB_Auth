@@ -4,6 +4,7 @@ import express from 'express';
 
 //import controllers
 import authController from '../controllers/authController.js';
+import myAppControls from "../../config/controls.js";
 
 //confiure router
 const router = express.Router();
@@ -18,7 +19,7 @@ router.route('/verify/:token').get(authController.verifyAppUserEmail);
 
 //login route
 router.route('/sign_in')
-    .get((req, res) => res.render('sign_in'))
+    .get(authController.displaySignInPage)
     .post(authController.signInAppUser);
 
 //reset password route
@@ -32,7 +33,7 @@ router.route('/new_password')
     .post(authController.setNewPassword);
 
 //logout route
-router.get('/logout', authController.logoutAppUser);
+router.post('/logout', myAppControls.checkIfLoggedIn, authController.logoutAppUser);
 
 //export router
 export default router;

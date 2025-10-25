@@ -30,18 +30,12 @@ const errorMessages = {
     spaceBarError: "Do not user spaces in the field"
 };
 
-//debug 
-console.log("----------Frontend validation----------");
-console.log("Form validation started...");
-
-
 //listen to all inputs on focus shift
 //profileName
 profileName.addEventListener("keydown", (e) => { 
     //validate profileName
     validateProfileName(e);
     if (e.key === 'Backspace') {
-        console.log('backspace pressed');
         isValidForm();
         validateProfileName(e);
     }
@@ -56,8 +50,6 @@ function validateProfileName(e) {
         } else if (typed.length < 5 || typed.length > 15) {
             showError(profileName, errorMessages.profileNameLength);
         } else {
-            //debug 
-            console.log("profile name valid");
             showSuccess(profileName);
             isValidForm();
         }
@@ -71,7 +63,6 @@ username.addEventListener("keydown", (e) => {
 
     //adjust when deleting typed values
     if (e.key === 'Backspace') {
-        console.log('backspace pressed');
         isValidForm();
         validateUsername(e);
     }
@@ -86,8 +77,6 @@ function validateUsername(e) {
         } else if(!isValidEmail(typed)){
             showError(username, errorMessages.usernameInvalid);
         } else {
-            //debug
-            console.log("username valid...");
             showSuccess(username);
             isValidForm();
         }
@@ -97,19 +86,17 @@ function validateUsername(e) {
 //password
 password.addEventListener("keydown", (e) => {
     //validate password
-    validatePassword(e);
     if (e.key === 'Backspace') {
-        console.log('backspace pressed');
         isValidForm();
         validatePassword(e);
         //when password is changed after confirm password has been typed
         if (confirmPassword.value.trim() != "") {
             confirmPassword.value = "";
-            console.log(confirmPassword.value);
             clearIndicators(confirmPassword);
             isValidForm();
         }
     }
+    validatePassword(e);
 });
 
 function validatePassword(e) {
@@ -121,8 +108,6 @@ function validatePassword(e) {
         } else if (typed.length < 6 || typed.length > 25){
             showError(password, errorMessages.passwordLength);
         } else {
-            //debug
-            console.log("password valid...");
             showSuccess(password);
             isValidForm();
         }
@@ -135,7 +120,6 @@ confirmPassword.addEventListener("keydown", (e) => {
     //validate confirm password
     validateConfirmPassword(e);
     if (e.key === 'Backspace') {
-        console.log('backspace pressed');
         isValidForm();
         validateConfirmPassword(e);
     }
@@ -144,7 +128,6 @@ confirmPassword.addEventListener("keydown", (e) => {
 function validateConfirmPassword(e) {
     setTimeout(() => {
         const typed = e.target.value;
-        console.log(typed);
         if (typed === "") {
             showError(confirmPassword, errorMessages.confirmPasswordBlank);
             isValidForm();
@@ -152,7 +135,6 @@ function validateConfirmPassword(e) {
             showError(confirmPassword, errorMessages.passwordsMismatch);
             isValidForm();
         } else {
-            console.log("confirm password valid...");
             showSuccess(confirmPassword);
             isValidForm();
         }
@@ -169,7 +151,7 @@ form.addEventListener("submit", (e) => {
 
     //open modal and disable the submit button
     modal.classList.remove("hidden");
-    submitBtn.classList.remove("hidden");
+    submitBtn.classList.add("hidden");
 
     //if form is valid, submit the form
     if(isFormValid){
@@ -180,10 +162,6 @@ form.addEventListener("submit", (e) => {
             password: password.value.trim(),
         };
 
-        //debug
-        console.log("form valid... submitting form");
-        console.log(formData);
-
         //send form data to server using ajax
         $.ajax({
             type: "POST",
@@ -192,28 +170,39 @@ form.addEventListener("submit", (e) => {
             data: formData,
             success: (response) => {
                 //handle success response
-                if(response.success){
+                if (response.success) {
                     //show success message
-                    alert(response.message);
-                    //reset form
-                    form.reset();
-                    //clear success classes
-                    for (const formControl of formControls) {
-                        formControl.classList.remove("success");
+                    modal.innerHTML = `
+                    <p id="error-message">${response.message}</p>
+                `;
+                } else {
+
+                    if (response.errorMessages && response.errorMessages.length > 0) { 
+                        //there are validation errors from server
+                        for (const msg of response.errorMessages) {
+                            if (msg.includes("profileName")) {
+                                profileName.value = response.details.profileName || "";
+                                showError(profileName, msg);
+                            } else if (msg.includes("username")) {
+                                username.value = response.details.username || "";
+                                showError(username, msg);
+                            } else if (msg.includes("password") && !msg.includes("match")) {
+                                password.value = response.details.password || "";
+                                showError(password, msg);
+                            }
+                        }
+                        //close modal
+                        modal.classList.add("hidden");
+
+                        //re-run form validation
+                        isValidForm();
+                        return;
                     }
 
-                    //debug
-                    console.log("form submitted successfully...");
-                    console.log(response);
-
-                } else {
                     //show error message
                     modal.innerHTML = `
                     <p id="error-message">${response.message}</p>
                 `;
-                    //debug
-                    console.log("form submission error...");
-                    console.log(response);
                 }
             },
             error: (error) => {
@@ -221,34 +210,23 @@ form.addEventListener("submit", (e) => {
                 modal.innerHTML = `
                     <p id="error-message">${error}</p>
                 `;
-                
             }
         });
- 
     }
-    
 });
 
 //function to enable register button
 function isValidForm() {
-    //debug
-    console.log("checking for empty input fields");
-
     if (profileName.value.trim() != "" && username.value.trim() != "" && password.value.trim() != "" && confirmPassword.value.trim() != "") {
 
-        //debug
-        console.log("checking if passwords match");
         if (password.value.trim() === confirmPassword.value.trim()) {
 
             //check if any fields have arrors
             for (const formControl of formControls) {
                 if(formControl.classList.contains("error")){
-                    //debug
-                    console.log("form errors detected...");
                 } else {
                     isFormValid = true;
                     submitBtn.classList.remove("hidden");
-                    console.log("no errors detected...");
                 }
             }
         } else {
@@ -306,23 +284,18 @@ function clearIndicators(input){
 
 //function to close the modal and reset the form
 modal.addEventListener("click", () => { 
-     for (const formControl of formControls) {
-        if(formControl.classList.contains("error")){
-            formControl.classList.remove("error")
-        } else {
-            formControl.classList.remove("success");
-        }
-    }
-    submitBtn.disabled = true;
-    isFormValid = false;
-    form.reset();
-    modal.classList.add("hidden");
-    submitBtn.classList.add("hidden");
+    //  for (const formControl of formControls) {
+    //     if(formControl.classList.contains("error")){
+    //         formControl.classList.remove("error")
+    //     } else {
+    //         formControl.classList.remove("success");
+    //     }
+    // }
+    // submitBtn.disabled = true;
+    // isFormValid = false;
+    // form.reset();
+    // modal.classList.add("hidden");
 
-    //check all values are empty
-    console.log("----- values after form clearance -----");
-    console.log(profileName.value);
-    console.log(username.value);
-    console.log(password.value);
-    console.log(confirmPassword.value);
+    //reload the page
+    globalThis.location.reload();
 });

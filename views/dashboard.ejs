@@ -5,14 +5,38 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Welcome Page</title>
-        <link rel="stylesheet" href="/css/index.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+            integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+            crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="stylesheet" href="/css/dashboard.css">
     </head>
 
     <body>
         <section class="center">
-            <h1>WELCOME PAGE</h1>
-            <p>You are now logged in</p>
+            <h1>
+                WELCOME <%=user%>
+            </h1>
+            <%if(message !=undefined){%>
+                <p id="success">
+                    <%=message%>
+                </p>
+                <%}else{%>
+                    <p id="error">
+                        <%=message%>
+                    </p>
+                    <%}%>
         </section>
+        <p id="logout">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i><br />
+            log out
+        </p>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/js/all.min.js"
+            integrity="sha512-6BTOlkauINO65nLhXhthZMtepgJSghyimIalb+crKRPhvhmsCdnIuGcVbR5/aQY2A+260iC1OPy1oCdB6pSSwQ=="
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+            integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <script src="/js/dashboard.js"></script>
     </body>
 
 </html>

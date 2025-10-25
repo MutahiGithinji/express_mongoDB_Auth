@@ -1,11 +1,13 @@
 //jshint esversion:10
 //importing modules
 import { DB_URL, DOMAIN, SECRET, PORT } from './config/index.js';
-import express,{urlencoded} from 'express';
-import  session  from "express-session";
+import express, { urlencoded } from 'express';
+import passport from 'passport';
+import session from "express-session";
+import cookieParser from 'cookie-parser';
 import { connect } from 'mongoose';
-import { fileURLToPath } from 'url';
-import { dirname, join } from 'path';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
 
 //import routes
 import indexRoutes from './server/routes/index.js';
@@ -23,26 +25,31 @@ app.use(express.static(join(__dirname, 'public')));
 app.set('view engine', 'ejs');
 app.use(urlencoded({ extended: false }));
 
-// Session configuration
-app.use(session({
-    secret: SECRET,
-    resave: false,
-    saveUninitialized: true
-}));
+//cookie parser middleware
+app.use(cookieParser());
 
 //import passport config
 import './config/passport.js';
 
-// Routes
+//session configuration
+app.use(session({
+    secret: SECRET,
+    resave: false,
+    saveUninitialized: false
+}));
+app.use(passport.initialize());
+app.use(passport.session());
+
+//routes
 app.use('/', indexRoutes);
 app.use('/auth', authRoutes);
 
-// Connect to MongoDB
+//connect to MongoDB
 connect(DB_URL)
     .then(() => {
         console.log('Connected to DB');
 
-        // Start the server
+        //start the server
         app.listen(PORT, () => console.log(`Server is running on ${DOMAIN}:${PORT}`)); 
     })
     .catch(err => console.error('Could not connect to DB...', err));

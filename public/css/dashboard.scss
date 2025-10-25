@@ -21,9 +21,34 @@ body{
         color: #E7F2EF;
     }
 
-    p{
+    #success{
         color: #A1C2BD;
         font-size: 1.5rem;
         text-align: center;
+    }
+    #error{
+        color: #a80c0c;
+        font-size: 1.5rem;
+        text-align: center;
+    }
+    
+    #logout{
+        font-size: 1.5rem;
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        color: #E7F2EF;
+        cursor: pointer;
+
+        
+        i{
+            font-size: 4rem;
+            color: #E7F2EF;
+        }
+        
+        &:hover{
+            color: #680373;
+            font-size: 1.6rem;
+        }
     }
 }

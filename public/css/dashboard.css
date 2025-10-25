@@ -19,8 +19,29 @@ body h1 {
   width: fit-content;
   color: #E7F2EF;
 }
-body p {
+body #success {
   color: #A1C2BD;
   font-size: 1.5rem;
   text-align: center;
+}
+body #error {
+  color: #a80c0c;
+  font-size: 1.5rem;
+  text-align: center;
+}
+body #logout {
+  font-size: 1.5rem;
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  color: #E7F2EF;
+  cursor: pointer;
+}
+body #logout i {
+  font-size: 4rem;
+  color: #E7F2EF;
+}
+body #logout:hover {
+  color: #680373;
+  font-size: 1.6rem;
 }

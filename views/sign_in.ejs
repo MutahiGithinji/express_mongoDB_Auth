@@ -13,36 +13,44 @@
 
     <body>
         <section id="form-container">
-            <form action="" method="POST" id="signInForm" novalidate>
-                <fieldset>
-                    <legend>sign in credentials</legend>
-                    <div class="single-field">
-                        <label for="username">Email / Username:</label>
-                        <input class="form-input" type="username" name="username" id="username"
-                            placeholder="example@email.com" required>
-                        <i class="fas fa-check-circle success-icon"></i>
-                        <i class="fas fa-exclamation-circle error-icon"></i>
-                        <small></small>
-                    </div>
-                    <div class="single-field">
-                        <label for="password">Password:</label>
-                        <input class="form-input" type="password" name="password" id="password" required>
-                        <i class="fas fa-check-circle success-icon"></i>
-                        <i class="fas fa-exclamation-circle error-icon"></i>
-                        <small></small>
-                    </div>
-                    <input class="submit-btn" type="submit" id="signInBtn" value="sign in" />
-                </fieldset>
-                <fieldset>
-                    <legend>or</legend>
-                    <div class="google-sign-up">
-                        <button id="google-sign-up-btn" type="button">
-                            <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google logo">
-                            sign in with Google
-                        </button>
-                    </div>
-                </fieldset>
-            </form>
+            <%if(message !=undefined){%>
+                <p class="message" style="text-align: center;font-size: 1.4rem;">
+                    <%=message%><br />
+                        <a href="/dashboard">Go to Home Page</a>
+                </p>
+                <%}else{%>
+                    <form action="" method="post" id="signInForm" novalidate>
+                        <fieldset>
+                            <legend>sign in credentials</legend>
+                            <div class="single-field">
+                                <label for="username">Email / Username:</label>
+                                <input class="form-input" type="username" name="username" id="username"
+                                    placeholder="example@email.com" required>
+                                <i class="fas fa-check-circle success-icon"></i>
+                                <i class="fas fa-exclamation-circle error-icon"></i>
+                                <small></small>
+                            </div>
+                            <div class="single-field">
+                                <label for="password">Password:</label>
+                                <input class="form-input" type="password" name="password" id="password" required>
+                                <i class="fas fa-check-circle success-icon"></i>
+                                <i class="fas fa-exclamation-circle error-icon"></i>
+                                <small></small>
+                            </div>
+                            <input class="submit-btn hidden" type="submit" id="signInBtn" value="sign in" />
+                        </fieldset>
+                        <fieldset>
+                            <legend>or</legend>
+                            <div class="google-sign-up">
+                                <button id="google-sign-up-btn" type="button">
+                                    <img src="https://developers.google.com/identity/images/g-logo.png"
+                                        alt="Google logo">
+                                    sign in with Google
+                                </button>
+                            </div>
+                        </fieldset>
+                    </form>
+                    <%}%>
         </section>
         <section id="modal" class="hidden">
             <img src="/assets/imgs/infinity_loader.gif" alt="loader">
