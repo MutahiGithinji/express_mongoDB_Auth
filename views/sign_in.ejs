@@ -5,15 +5,15 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>AUTHAPP | Sign In Page</title>
-        <link rel="stylesheet" href="/css/auth.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
             integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
             crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="stylesheet" href="/css/auth.css">
     </head>
 
     <body>
         <section id="form-container">
-            <%if(message !=undefined){%>
+            <%if(success){%>
                 <p class="message" style="text-align: center;font-size: 1.4rem;">
                     <%=message%><br />
                         <a href="/dashboard">Go to Home Page</a>
@@ -38,6 +38,7 @@
                                 <small></small>
                             </div>
                             <input class="submit-btn hidden" type="submit" id="signInBtn" value="sign in" />
+                            <p>Fogort password? <a href="/auth/reset_password_email">reset</a></p>
                         </fieldset>
                         <fieldset>
                             <legend>or</legend>

@@ -29,7 +29,7 @@ app.use(urlencoded({ extended: false }));
 app.use(cookieParser());
 
 //import passport config
-import './config/passport.js';
+import './server/middleware/passport.js';
 
 //session configuration
 app.use(session({

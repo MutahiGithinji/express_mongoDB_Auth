@@ -1,11 +1,8 @@
 //jshint esvrsion;10
 //import dependencies
 import express from 'express';
-import myAppControls from "../../config/controls.js";
+import myAppControls from "../middleware/controls.js";
 import userController from '../controllers/userController.js';
-
-//import user model
-import User from '../models/User.js';
 
 //configure router
 const router = express.Router();

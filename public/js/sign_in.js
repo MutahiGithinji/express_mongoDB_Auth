@@ -4,12 +4,13 @@
 let element = (id) => document.getElementById(id);
 let createElement = (type) => document.createElement(type);
 
-//form and its elements
+//parent container
 const formContainer = element("form-container");
 
 //check if form is displayed
 const exists = formContainer.querySelector("#signInForm");
 if (exists) {
+    //form and its elements
     const form = element("signInForm");
     const username = element("username");
     const password = element("password");
@@ -109,11 +110,12 @@ if (exists) {
                     //handle success response
                     if (response.success) {
                         //set success message
-                        modal.innerHTML = `<p id="error-message">${response.message}</p>`;
+                        modal.innerHTML = `<p id="success-message">${response.message}</p>`;
+                        
                         //redirect to dashboard page after 3 seconds
                         setTimeout(() => {
                             globalThis.location.href = '/dashboard';
-                        }, 3000);
+                        }, 2000);
                     } else {
                         //show error message
                         modal.innerHTML = `<p id="error-message">${response.message}</p>`;
@@ -121,8 +123,8 @@ if (exists) {
                 },
                 error: (error) => {
                     //handle error response
-                    modal.innerText = error.message;
-                
+                    modal.innerText = "Something went wrong when submitting the data. Please try again later";
+                    console.error(error);
                 }
             });
         }
@@ -130,21 +132,16 @@ if (exists) {
 
     //function to enable register button
     function isValidForm() {
-        //debug
-        console.log("isValidForm() function called");
-
         if (username.value.trim() != "" && password.value.trim() != "") {
             //check if any fields have arrors
-            formControls.forEach((formControl) => {
+            for (const formControl of formControls) {
                 if (formControl.classList.contains("error")) {
-                    //debug
-                    console.log("form errors detected...");
+                    return;
                 } else {
-                    console.log("no errors detected...");
                     isFormValid = true;
                     submitBtn.classList.remove("hidden");
                 }
-            });
+            }
         }
     }
 

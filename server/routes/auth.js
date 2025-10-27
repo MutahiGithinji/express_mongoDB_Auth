@@ -4,7 +4,7 @@ import express from 'express';
 
 //import controllers
 import authController from '../controllers/authController.js';
-import myAppControls from "../../config/controls.js";
+import myAppControls from "../middleware/controls.js";
 
 //confiure router
 const router = express.Router();
@@ -22,14 +22,14 @@ router.route('/sign_in')
     .get(authController.displaySignInPage)
     .post(authController.signInAppUser);
 
+//reset password using email route
+router.route('/reset_password_email')
+    .get((req, res) => res.render('reset_password_email'))
+    .post(authController.sendResetPasswordEmail);
+
 //reset password route
 router.route('/reset_password')
     .get((req, res) => res.render('reset_password'))
-    .post(authController.resetPassword);
-
-//new password route
-router.route('/new_password')
-    .get((req, res) => res.render('new_password'))
     .post(authController.setNewPassword);
 
 //logout route

@@ -204,8 +204,12 @@ body{
             position: absolute;
         }
 
-        #error-message{
+        #success-message{
                     color: #fff;
+                    font-size: 2rem;
+                }
+        #error-message{
+                    color: #8d0e0e;
                     font-size: 2rem;
                 }
     }

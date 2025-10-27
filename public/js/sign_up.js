@@ -207,8 +207,9 @@ form.addEventListener("submit", (e) => {
             },
             error: (error) => {
                 //handle error response
+                let err = "Something went wrong when submitting the data. Please try again later";
                 modal.innerHTML = `
-                    <p id="error-message">${error}</p>
+                    <p id="error-message">${err}</p>
                 `;
             }
         });
@@ -223,7 +224,8 @@ function isValidForm() {
 
             //check if any fields have arrors
             for (const formControl of formControls) {
-                if(formControl.classList.contains("error")){
+                if (formControl.classList.contains("error")) {
+                    return;
                 } else {
                     isFormValid = true;
                     submitBtn.classList.remove("hidden");

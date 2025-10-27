@@ -18,7 +18,7 @@ logoutBtn.addEventListener('click', () => {
                 
                 console.log(response.message);
                 setTimeout(() => {
-                    window.location.href = '/auth/sign_in';
+                    globalThis.location.href = '/auth/sign_in';
                 }, 2000);
             }else {
                 console.log("Logout failed:", response.message);
@@ -27,7 +27,7 @@ logoutBtn.addEventListener('click', () => {
         },
         error: (error) => {
             //handle error response
-            console.log("Error logging out:", error);
+            console.log("Something went wrong when loggin out.");
         }
     });
 })

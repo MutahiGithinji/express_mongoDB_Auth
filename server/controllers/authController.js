@@ -3,7 +3,7 @@
 import passport from "passport";
 import cypto from "node:crypto";
 import jwt from "jsonwebtoken";
-import myAppControls from "../../config/controls.js";
+import myAppControls from "../middleware/controls.js";
 import { body, validationResult } from "express-validator";
 import { JWT_SECRET, NODE_ENV } from "../../config/index.js";
 
@@ -155,14 +155,16 @@ async function verifyAppUserEmail(req, res) {
 
 //login get controller
 function displaySignInPage(req, res) {
+    let success = false;
     let message;
     //check if the user is already logged in
 
     if (req.user && req.isAuthenticated && req.user.accessToken != "") {
-        message = 'You are already logged in.' ;
+        success = true;
+        message = 'You are already logged in.';
     }
 
-    res.render('sign_in',{ message: message });
+    res.render('sign_in',{success: success, message: message });
 }
 
 //login post controller
@@ -198,7 +200,7 @@ async function signInAppUser(req, res, next) {
                     res.cookie('accessToken', accessToken, { maxAge: 3600000, httpOnly: true, secure: NODE_ENV === 'production' });
 
                     //log in user
-                    req.logIn(newUser, (error) => {
+                    req.logIn(user, (error) => {
                         if (error) return res.json({ success: false, message: error.message });
                         
                         //return success message
@@ -214,20 +216,117 @@ async function signInAppUser(req, res, next) {
         } catch (error) {
             //log and return error message
             console.log(error);
-            res.json({success:false, message: "There was an error when fetching the data, Please try again later."})
+            res.json({success: false, message: "There was an error when fetching the data, Please try again later."})
         }
     } catch (error) {
         //log and return error message
         console.error(error);
-        res.json({success:false, message: "There was an error when fetching the data, Please try again later."})
+        res.json({success: false, message: "There was an error when fetching the data, Please try again later."})
     }
 };
 
-//reset password controller
-async function resetPassword(req, res){ console.log(req.body);};
+//send reset password email controller
+async function sendResetPasswordEmail(req, res) { 
+    //extract username from request body
+    const { username } = req.body;
+
+    //check if the username exists in the DB
+    try {
+        let user = await User.findOne({ username: username });
+    
+        //username does not exist
+        if (!user) return res.json({success: false, message: "No user with the given username exists. Check your entry and try again."});
+            
+        //user exists
+        //create token to check email ownership
+        const token = cypto.randomBytes(7).toString('hex');
+        
+        try {
+            //set reset password token on user data
+            let newUser = await User.findOneAndUpdate({ username: username }, { $set: { resetPasswordToken: token } }, { new: true });
+
+            if (!newUser) return res.json({success: false, message: "Server error. Please try again later."});
+                
+            try {
+                //use token and username to send reset email link.
+                await myAppControls.passwordResetMail(newUser, token).then(
+                    (result) => {
+                        //email sent successfully: set timeout
+                        setTimeout(() => {
+                            User.findOneAndUpdate({ username: newUser.username }, { $set: { resetPasswordToken: "" } });
+                        }, 900000);
+                        
+                        //return success message
+                        res.json({success: true, message: "We sent a password reset link to your email. The link expires in 15 minutes."});
+                    }
+                ).catch((error) => {
+                    //log and return error message
+                    console.error(error);
+                    res.json({success: false, message: "There was an error when fetching the data, Please try again later."})
+                });
+    
+            } catch (error) {
+                //log and return error message
+                console.error(error);
+                res.json({success: false, message: "There was an error when fetching the data, Please try again later."})
+            }
+        } catch (error) {
+            //log and return error message
+            console.error(error);
+            res.json({success: false, message: "There was an error when fetching the data, Please try again later."})
+        }  
+    } catch (error) {
+        //log and return error message
+        console.error(error);
+        res.json({success: false, message: "There was an error when fetching the data, Please try again later."})
+    }
+};
 
 //new password controller
-async function setNewPassword(req, res) { console.log(req.body);};
+async function setNewPassword(req, res) { 
+//extract username from request params
+    const { token, password } = req.body;
+
+    //debug
+    console.log("Reset token received:", token);
+
+    //check if params are valid
+    try {
+        let user = await User.findOne({ resetPasswordToken: token });
+
+        if (!user) return res.json({ success: false, message: "Invalid or expired link. You will need to re-start the process." });
+
+        //user found : set new password
+        try {
+            user.setPassword(password, async (err, updatedUser) => {
+                if (err) {
+                    console.error(err);
+                    return res.json({ success: false, message: "There was an error when fetching the data, Please try again later." });
+                }
+
+                //clear reset token
+                updatedUser.resetPasswordToken = "";
+
+                //save updated user
+                try {
+                    await updatedUser.save();
+                    res.json({ success: true, message: "Password reset successful. You will be redirected to the sign in page shortly." });
+                } catch (error) {
+                    console.error(error);
+                    res.json({ success: false, message: "There was an error when fetching the data, Please try again later." });
+                }
+            });
+        } catch (error) {
+            //log and return error message
+            console.error(error);
+            res.status(500).json({success: false, message: "There was an error when fetching the data, Please try again later."})
+        }
+    } catch (error) {
+        //log and return error message
+        console.error(error);
+        res.status(500).json({success: false, message: "There was an error when fetching the data, Please try again later."})
+    }
+};
 
 //logout controller
 async function logoutAppUser(req, res) {
@@ -239,4 +338,4 @@ async function logoutAppUser(req, res) {
     });
 };
 
-export default {validate, validateRegistration, registerAppUser, verifyAppUserEmail, displaySignInPage, signInAppUser, resetPassword, setNewPassword, logoutAppUser};
+export default {validate, validateRegistration, registerAppUser, verifyAppUserEmail, displaySignInPage, signInAppUser, sendResetPasswordEmail, setNewPassword, logoutAppUser};

@@ -172,7 +172,11 @@ body #modal #cap {
   color: #D9A299;
   position: absolute;
 }
-body #modal #error-message {
+body #modal #success-message {
   color: #fff;
+  font-size: 2rem;
+}
+body #modal #error-message {
+  color: #8d0e0e;
   font-size: 2rem;
 }
