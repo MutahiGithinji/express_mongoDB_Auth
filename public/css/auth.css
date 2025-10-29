@@ -159,6 +159,9 @@ body #form-container fieldset .google-sign-up img {
   margin-right: 10px;
   width: 24px;
 }
+body success-message {
+  font-size: 2rem;
+}
 body #modal {
   background-color: rgba(0, 0, 0, 0.8862745098);
   display: grid;
@@ -177,6 +180,6 @@ body #modal #success-message {
   font-size: 2rem;
 }
 body #modal #error-message {
-  color: #8d0e0e;
+  color: #f03c3c;
   font-size: 2rem;
 }

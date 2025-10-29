@@ -17,6 +17,10 @@ const userSchema = new Schema({
         unique: true,
         trim: true
     },
+    googleId: {
+        type: String,
+        default: ""
+    },
     password: String,
     verificationToken: {
         type: String,

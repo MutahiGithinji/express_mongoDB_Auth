@@ -14,55 +14,64 @@
 
     <body>
         <section id="form-container">
-            <form action="" method="post" id="signUpForm" novalidate>
-                <fieldset>
-                    <legend>login credentials</legend>
-                    <div class="single-field">
-                        <label for="profileName">Profile Name:</label>
-                        <input class="form-input" type="text" name="profileName" id="profileName"
-                            placeholder="preferably one word : JohnDoe / JaneDoe" maxlength="15" required>
-                        <i class="fas fa-check-circle success-icon"></i>
-                        <i class="fas fa-exclamation-circle error-icon"></i>
-                        <small></small>
-                    </div>
-                    <div class="single-field">
-                        <label for="username">Email:</label>
-                        <input class="form-input" type="username" name="username" id="username"
-                            placeholder="example@email.com" required>
-                        <i class="fas fa-check-circle success-icon"></i>
-                        <i class="fas fa-exclamation-circle error-icon"></i>
-                        <small></small>
-                    </div>
-                    <div class="single-field">
-                        <label for="password">Password:</label>
-                        <input class="form-input" type="password" name="password" id="password"
-                            placeholder="a minimum of 6 characters" required>
-                        <i class="fas fa-check-circle success-icon"></i>
-                        <i class="fas fa-exclamation-circle error-icon"></i>
-                        <small></small>
-                    </div>
-                    <div class="single-field">
-                        <label for="confirmPassword">Confirm Password:</label>
-                        <input class="form-input" type="password" name="confirmPassword" id="confirmPassword"
-                            placeholder="retype password" required>
-                        <i class="fas fa-check-circle success-icon"></i>
-                        <i class="fas fa-exclamation-circle error-icon"></i>
-                        <small></small>
-                    </div>
-                    <input class="submit-btn hidden" type="submit" id="signUpBtn" value="Register" />
-                    <p>Already have an account? <a href="/auth/sign_in">Sign In</a></p>
-                </fieldset>
-                <fieldset>
-                    <legend>or</legend>
-                    <div class="google-sign-up">
-                        <button id="google-sign-up-btn" type="button">
-                            <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google logo">
-                            Sign up with Google
-                        </button>
-                    </div>
-                </fieldset>
-            </form>
-
+            <%if(success){%>
+                <p class="message" style="text-align: center;font-size: 1.4rem;">
+                    <%=message%><br />
+                        <a href="/dashboard">Go to Home Page</a>
+                </p>
+                <%}else{%>
+                    <form action="" method="post" id="signUpForm" novalidate>
+                        <fieldset>
+                            <legend>login credentials</legend>
+                            <div class="single-field">
+                                <label for="profileName">Profile Name:</label>
+                                <input class="form-input" type="text" name="profileName" id="profileName"
+                                    placeholder="preferably one word : JohnDoe / JaneDoe" maxlength="15" required>
+                                <i class="fas fa-check-circle success-icon"></i>
+                                <i class="fas fa-exclamation-circle error-icon"></i>
+                                <small></small>
+                            </div>
+                            <div class="single-field">
+                                <label for="username">Email:</label>
+                                <input class="form-input" type="username" name="username" id="username"
+                                    placeholder="example@email.com" required>
+                                <i class="fas fa-check-circle success-icon"></i>
+                                <i class="fas fa-exclamation-circle error-icon"></i>
+                                <small></small>
+                            </div>
+                            <div class="single-field">
+                                <label for="password">Password:</label>
+                                <input class="form-input" type="password" name="password" id="password"
+                                    placeholder="a minimum of 6 characters" required>
+                                <i class="fas fa-check-circle success-icon"></i>
+                                <i class="fas fa-exclamation-circle error-icon"></i>
+                                <small></small>
+                            </div>
+                            <div class="single-field">
+                                <label for="confirmPassword">Confirm Password:</label>
+                                <input class="form-input" type="password" name="confirmPassword" id="confirmPassword"
+                                    placeholder="retype password" required>
+                                <i class="fas fa-check-circle success-icon"></i>
+                                <i class="fas fa-exclamation-circle error-icon"></i>
+                                <small></small>
+                            </div>
+                            <input class="submit-btn hidden" type="submit" id="signUpBtn" value="Register" />
+                            <p>Already have an account? <a href="/auth/sign_in">Sign In</a></p>
+                        </fieldset>
+                        <fieldset>
+                            <legend>or</legend>
+                            <div class="google-sign-up">
+                                <a href="/auth/google/sign_in">
+                                    <button type="button" id="google-sign-up-btn">
+                                        <img src="https://developers.google.com/identity/images/g-logo.png"
+                                            alt="Google logo">
+                                        sign in with Google
+                                    </button>
+                                </a>
+                            </div>
+                        </fieldset>
+                    </form>
+                    <%}%>
         </section>
         <section id="modal" class="hidden">
             <img src="/assets/imgs/infinity_loader.gif" alt="loader">
@@ -79,6 +88,7 @@
             integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
             crossorigin="anonymous" referrerpolicy="no-referrer"></script>
         <script src="/js/sign_up.js"></script>
+        <script src="/js/google_sign_in.js"></script>
     </body>
 
 </html>

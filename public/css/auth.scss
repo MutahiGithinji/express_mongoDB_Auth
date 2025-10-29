@@ -190,6 +190,10 @@ body{
         }
     }
 
+    success-message{
+        font-size: 2rem;
+    }   
+
     #modal{
         background-color: #000000e2;
         display: grid;
@@ -209,7 +213,7 @@ body{
                     font-size: 2rem;
                 }
         #error-message{
-                    color: #8d0e0e;
+                    color: #f03c3c;
                     font-size: 2rem;
                 }
     }

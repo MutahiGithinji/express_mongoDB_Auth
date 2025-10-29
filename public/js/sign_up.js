@@ -5,6 +5,7 @@ const element = (id) => document.getElementById(id);
 const createElement = (type) => document.createElement(type);
 
 //form and its elements
+const formContainer = element("form-container");
 const form = element("signUpForm");
 const profileName = element("profileName");
 const username = element("username");
@@ -14,8 +15,8 @@ const submitBtn = element("signUpBtn");
 const modal = element("modal");
 
 //form controls and validation flag
-    let formControls = form.querySelectorAll(".single-field");
-    let isFormValid = false;
+let formControls = form.querySelectorAll(".single-field");
+let isFormValid = false;
 
 //error messages
 const errorMessages = {
@@ -35,16 +36,18 @@ const errorMessages = {
 profileName.addEventListener("keydown", (e) => { 
     //validate profileName
     validateProfileName(e);
-    if (e.key === 'Backspace') {
-        isValidForm();
-        validateProfileName(e);
-    }
 });
 
 //profile name validation function
 function validateProfileName(e) {
     setTimeout(() => {
         const typed = e.target.value;
+        //adjust when deleting typed values
+        if (e.key === 'Backspace') {
+            if (!submitBtn.classList.contains("hidden")) submitBtn.classList.add("hidden");
+            validateProfileName(e);
+        }
+        
         if (typed === "") {
             showError(profileName, errorMessages.profileNameBlank);
         } else if (typed.length < 5 || typed.length > 15) {
@@ -60,18 +63,18 @@ function validateProfileName(e) {
 username.addEventListener("keydown", (e) => {
     //validate username
     validateUsername(e);
-
-    //adjust when deleting typed values
-    if (e.key === 'Backspace') {
-        isValidForm();
-        validateUsername(e);
-    }
 });
 
 //username validation function
 function validateUsername(e) {
     setTimeout(() => {
         const typed = e.target.value;
+        //adjust when deleting typed values
+        if (e.key === 'Backspace') {
+            if (!submitBtn.classList.contains("hidden")) submitBtn.classList.add("hidden");
+            validateUsername(e);
+        }
+        
         if(typed === ""){
             showError(username, errorMessages.usernameBlank);
         } else if(!isValidEmail(typed)){
@@ -86,16 +89,6 @@ function validateUsername(e) {
 //password
 password.addEventListener("keydown", (e) => {
     //validate password
-    if (e.key === 'Backspace') {
-        isValidForm();
-        validatePassword(e);
-        //when password is changed after confirm password has been typed
-        if (confirmPassword.value.trim() != "") {
-            confirmPassword.value = "";
-            clearIndicators(confirmPassword);
-            isValidForm();
-        }
-    }
     validatePassword(e);
 });
 
@@ -103,6 +96,12 @@ function validatePassword(e) {
      setTimeout(() => {
         const typed = e.target.value;
          //validate password
+         if (e.key === 'Backspace') {
+            if (!submitBtn.classList.contains("hidden")) submitBtn.classList.add("hidden");
+            validatePassword(e);
+             if (confirmPassword.value.trim() !== "") validateConfirmPassword()
+        }
+         
         if (typed === "") {
             showError(password, errorMessages.passwordBlank);
         } else if (typed.length < 6 || typed.length > 25){
@@ -119,15 +118,16 @@ function validatePassword(e) {
 confirmPassword.addEventListener("keydown", (e) => {
     //validate confirm password
     validateConfirmPassword(e);
-    if (e.key === 'Backspace') {
-        isValidForm();
-        validateConfirmPassword(e);
-    }
 });
 
 function validateConfirmPassword(e) {
     setTimeout(() => {
         const typed = e.target.value;
+        if (e.key === 'Backspace') {
+            if (!submitBtn.classList.contains("hidden")) submitBtn.classList.add("hidden");
+            validateConfirmPassword(e);
+        }
+        
         if (typed === "") {
             showError(confirmPassword, errorMessages.confirmPasswordBlank);
             isValidForm();
@@ -172,11 +172,9 @@ form.addEventListener("submit", (e) => {
                 //handle success response
                 if (response.success) {
                     //show success message
-                    modal.innerHTML = `
-                    <p id="error-message">${response.message}</p>
-                `;
+                    formContainer.innerHTML = `<p id="success-message">${response.message}</p>`;
+                    modal.classList.add("hidden");
                 } else {
-
                     if (response.errorMessages && response.errorMessages.length > 0) { 
                         //there are validation errors from server
                         for (const msg of response.errorMessages) {
@@ -271,33 +269,5 @@ function showSuccess(input){
     small.innerText = "";
 }
 
-//function to clear out success or error
-function clearIndicators(input){
-    //get form control element
-    let formControl = input.parentElement;
-
-    //add success to class list
-    formControl.className = "single-field";
-    
-    //clear error message
-    let small = formControl.querySelector("small");
-    small.innerText = "";
-}
-
 //function to close the modal and reset the form
-modal.addEventListener("click", () => { 
-    //  for (const formControl of formControls) {
-    //     if(formControl.classList.contains("error")){
-    //         formControl.classList.remove("error")
-    //     } else {
-    //         formControl.classList.remove("success");
-    //     }
-    // }
-    // submitBtn.disabled = true;
-    // isFormValid = false;
-    // form.reset();
-    // modal.classList.add("hidden");
-
-    //reload the page
-    globalThis.location.reload();
-});
+modal.addEventListener("click", () => globalThis.location.reload());

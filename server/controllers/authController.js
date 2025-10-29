@@ -30,7 +30,21 @@ const validateRegistration = [
     body('password').notEmpty().escape().isLength({ min: 6, max:25 }).withMessage('Password must be between 6 and 25 characters'),
 ];
 
-//register controller
+//sign up get controller
+function displaySignUpPage(req, res) {
+    let success = false;
+    let message;
+    //check if the user is already logged in
+
+    if (req.user && req.isAuthenticated && req.user.accessToken != "") {
+        success = true;
+        message = 'You are already logged in.';
+    }
+
+    res.render('sign_up',{success: success, message: message });
+}
+
+//register post controller
 async function registerAppUser(req, res) {
     //check for validation errors
     const errors = validationResult(req);
@@ -48,9 +62,8 @@ async function registerAppUser(req, res) {
         //create token for verification
         const token = cypto.randomBytes(64).toString('hex');
 
-        const newUser = new User({ profileName: profileName, username: username, verificationToken: token });
-        
         //no user : create and register new user
+        const newUser = new User({ profileName: profileName, username: username, verificationToken: token });
         User.register(newUser, password, async (err, user) => {
             //check for registration error
             if (err) {
@@ -225,6 +238,33 @@ async function signInAppUser(req, res, next) {
     }
 };
 
+//google callback funtion
+async function googleCallBack(req, res) {
+    //receive google account credentials
+    const user = req.user;
+
+    //authentication successful
+    try {
+        // generate JWT token and set in HTTP-only cookie setting expiry time to 1 hour
+        let accessToken = jwt.sign({ id: user._id, username: user.username }, JWT_SECRET, { expiresIn: '1h' });
+
+        //set token in cookie
+        res.cookie('accessToken', accessToken, { maxAge: 3600000, httpOnly: true, secure: NODE_ENV === 'production' });
+
+        //log in user
+        req.logIn(user, (error) => {
+            if (error) return res.json({ success: false, message: error.message });
+            
+            //return success message
+            res.redirect('/dashboard');
+            });
+    } catch (error) {
+        //return error message
+        console.error(error);
+        res.redirect('/auth/sign_in');
+    }
+}
+
 //send reset password email controller
 async function sendResetPasswordEmail(req, res) { 
     //extract username from request body
@@ -338,4 +378,4 @@ async function logoutAppUser(req, res) {
     });
 };
 
-export default {validate, validateRegistration, registerAppUser, verifyAppUserEmail, displaySignInPage, signInAppUser, sendResetPasswordEmail, setNewPassword, logoutAppUser};
+export default {validate, validateRegistration, displaySignUpPage, registerAppUser, verifyAppUserEmail, displaySignInPage, signInAppUser, googleCallBack, sendResetPasswordEmail, setNewPassword, logoutAppUser};

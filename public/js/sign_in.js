@@ -34,18 +34,18 @@ if (exists) {
     username.addEventListener("keydown", (e) => {
         //validate username
         validateUsername(e);
-
-        //adjust when deleting typed values
-        if (e.key === 'Backspace') {
-            isValidForm();
-            validateUsername(e);
-        }
     });
 
     //username validation function
     function validateUsername(e) {
         setTimeout(() => {
             const typed = e.target.value;
+            //adjust when deleting typed values
+            if (e.key === 'Backspace') {
+                if (!submitBtn.classList.contains("hidden")) submitBtn.classList.add("hidden");
+                validateUsername(e);
+            }
+
             if (typed === "") {
                 showError(username, errorMessages.usernameBlank);
             } else if (!isValidEmail(typed)) {
@@ -59,19 +59,20 @@ if (exists) {
 
     //password
     password.addEventListener("keydown", (e) => {
-        validatePassword(e);
-
         //validate password
-        if (e.key === 'Backspace') {
-            isValidForm();
-            validatePassword(e);
-        }
+        validatePassword(e);
     });
 
     function validatePassword(e) {
         setTimeout(() => {
             const typed = e.target.value;
             //validate password
+            //adjust when deleting typed values
+            if (e.key === 'Backspace') {
+                if(!submitBtn.classList.contains("hidden")) submitBtn.classList.add("hidden");
+                validatePassword(e);
+            }
+            
             if (typed === "") {
                 showError(password, errorMessages.passwordBlank);
             } else if (typed.length < 6 || typed.length > 25) {
@@ -136,6 +137,7 @@ if (exists) {
             //check if any fields have arrors
             for (const formControl of formControls) {
                 if (formControl.classList.contains("error")) {
+                    if(!submitBtn.classList.contains("hidden")) submitBtn.classList.add("hidden");
                     return;
                 } else {
                     isFormValid = true;
@@ -179,20 +181,5 @@ if (exists) {
     }
 
     //function to close the modal and reset the form
-    modal.addEventListener("click", () => {
-        //loop through form controls and remove error/success classes
-        // for (let formControl of formControls) {
-        //     if (formControl.classList.contains("error")) {
-        //         formControl.classList.remove("error")
-        //     } else {
-        //         formControl.classList.remove("success");
-        //     }
-        // };
-        // isFormValid = false;
-        // form.reset();
-        // modal.classList.add("hidden");
-
-        //reload the page
-        globalThis.location.reload();
-    });
+    modal.addEventListener("click", () => globalThis.location.reload());
 }
