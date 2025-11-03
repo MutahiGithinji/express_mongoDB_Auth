@@ -126,10 +126,10 @@ const myAppControls = (() => {
                     return res.status(401).redirect('/auth/verify_notice');
                 }
             } else {
-                return res.status(401).redirect('/auth/sign_in');
+                return res.status(401).redirect('/');
             }
         } else {
-            return res.status(401).redirect('/auth/sign_in');
+            return res.status(401).redirect('/');
         }
     }
 

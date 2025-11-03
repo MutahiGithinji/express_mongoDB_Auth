@@ -8,47 +8,148 @@
     font-style: normal;
 }
 
+p{
+    color: #E7F2EF;
+}
+
+h1{
+    color: #E7F2EF;
+    width: 100%;
+    font-size: 2rem;
+    text-align: center;
+}
+
 body{
+    position: relative;
     background-color: #19183B;
     display: grid;
-    font-family: Arial, Helvetica, sans-serif;
     height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
     place-items: center;
-    position: relative;
 
-    h1{
-        width: fit-content;
-        color: #E7F2EF;
+    .welcome{
+        display: flex;
+        min-width: 35vw;
+        justify-content: center;
+
+        #wl1{
+            border-right: 2px solid #F0E4D3;
+            padding: 20px;
+
+            
+            
+            p,span{
+                color: #E7F2EF;
+                font-size: 1.5rem;
+                margin: 8px;
+                padding: 6px;
+                text-align: center;
+            }
+            
+            a{
+                border: 1px solid #F0E4D3;
+                border-radius: 6px;
+                color: #F0E4D3;
+                font-size: 1.3rem;
+                text-decoration: none;
+                margin: 8px;
+                padding: 6px;
+                
+                &:hover{
+                    background-color: #F0E4D3;
+                    color: #19183B;
+                }
+            }
+        }
+
+        #google-sign-up {
+                align-items: center;
+                display: flex;
+                padding: 10px;
+                width: fit-content;
+
+                a{
+                    text-decoration: none;
+                    button{
+                        align-items: center;
+                        background-color: #fff;
+                        border: 1px solid #D9A299;
+                        border-radius: 4px;
+                        color: #521809;
+                        display: flex;
+                        font-size: 1rem;
+                        height: 50px;
+                        justify-content: center;
+                        width: 240px;
+
+                        &:hover{
+                            background-color: #19183B;
+                            border: 1px solid #E7F2EF;
+                            color: #E7F2EF;
+                            cursor: pointer;
+                        }
+                    }
+                }
+                
+                img{
+                    height: 24px;
+                    margin-right: 10px;
+                    width: 24px;
+                }
+            }
+        }
+
+    .center{
+        p{
+            color: #A1C2BD;
+            font-size: 1.3rem;
+        }
     }
 
-    #success{
-        color: #A1C2BD;
-        font-size: 1.5rem;
-        text-align: center;
-    }
-    #error{
-        color: #a80c0c;
-        font-size: 1.5rem;
-        text-align: center;
-    }
+        #success, .success{
+            color: #A1C2BD;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        #error{
+            color: #f82727;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        a{
+            text-decoration: none;
+
+            #logout, #user, #users{
+                position: absolute;
+                color: #E7F2EF;
+                cursor: pointer;
+                text-align: center;
+                
+                i{
+                    color: #E7F2EF;
+                }
+                
+                &:hover{
+                    color: #680373;
+                    font-size: 1.1rem;
+                }
+            }
+
+            #logout{
+                bottom: 10px;
+                right: 10px;
+            }
     
-    #logout{
-        font-size: 1.5rem;
-        position: absolute;
-        bottom: 10px;
-        right: 10px;
-        color: #E7F2EF;
-        cursor: pointer;
-
-        
-        i{
-            font-size: 4rem;
-            color: #E7F2EF;
-        }
-        
-        &:hover{
-            color: #680373;
-            font-size: 1.6rem;
+            #user{
+                top: 10px;
+                right: 10px;
+            }
+    
+            #users{
+                top: 10px;
+                right: 20px;
+            }
         }
     }
-}

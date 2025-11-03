@@ -15,8 +15,8 @@ body{
     height: 100vh;
     position: relative;
     
-    #message{
-        color: white;
+    .message{
+        color: #E7F2EF;
         font-size: 2rem;
 
         a{
@@ -25,17 +25,21 @@ body{
             font-size: 1.5rem;
             text-align: center;
             padding: 10px;
+
+            &:hover{
+                color: white;
+            }
         }
     }
 
-        #cap{
-            bottom: 10px;
-            color: #D9A299;
-            position: absolute;
+    #cap{
+        bottom: 10px;
+        color: #D9A299;
+        position: absolute;
 
-            a{
-                color: aquamarine;
-                text-decoration: none;
-            }
+        a{
+            color: aquamarine;
+            text-decoration: none;
         }
+    }
 }

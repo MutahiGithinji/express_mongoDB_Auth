@@ -7,41 +7,125 @@
   font-style: normal;
 }
 
-body {
-  background-color: #19183B;
-  display: grid;
-  font-family: Arial, Helvetica, sans-serif;
-  height: 100vh;
-  place-items: center;
-  position: relative;
-}
-body h1 {
-  width: fit-content;
+p {
   color: #E7F2EF;
 }
-body #success {
+
+h1 {
+  color: #E7F2EF;
+  width: 100%;
+  font-size: 2rem;
+  text-align: center;
+}
+
+body {
+  position: relative;
+  background-color: #19183B;
+  display: grid;
+  height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  place-items: center;
+}
+body .welcome {
+  display: flex;
+  min-width: 35vw;
+  justify-content: center;
+}
+body .welcome #wl1 {
+  border-right: 2px solid #F0E4D3;
+  padding: 20px;
+}
+body .welcome #wl1 p, body .welcome #wl1 span {
+  color: #E7F2EF;
+  font-size: 1.5rem;
+  margin: 8px;
+  padding: 6px;
+  text-align: center;
+}
+body .welcome #wl1 a {
+  border: 1px solid #F0E4D3;
+  border-radius: 6px;
+  color: #F0E4D3;
+  font-size: 1.3rem;
+  text-decoration: none;
+  margin: 8px;
+  padding: 6px;
+}
+body .welcome #wl1 a:hover {
+  background-color: #F0E4D3;
+  color: #19183B;
+}
+body .welcome #google-sign-up {
+  align-items: center;
+  display: flex;
+  padding: 10px;
+  width: fit-content;
+}
+body .welcome #google-sign-up a {
+  text-decoration: none;
+}
+body .welcome #google-sign-up a button {
+  align-items: center;
+  background-color: #fff;
+  border: 1px solid #D9A299;
+  border-radius: 4px;
+  color: #521809;
+  display: flex;
+  font-size: 1rem;
+  height: 50px;
+  justify-content: center;
+  width: 240px;
+}
+body .welcome #google-sign-up a button:hover {
+  background-color: #19183B;
+  border: 1px solid #E7F2EF;
+  color: #E7F2EF;
+  cursor: pointer;
+}
+body .welcome #google-sign-up img {
+  height: 24px;
+  margin-right: 10px;
+  width: 24px;
+}
+body .center p {
+  color: #A1C2BD;
+  font-size: 1.3rem;
+}
+body #success, body .success {
   color: #A1C2BD;
   font-size: 1.5rem;
   text-align: center;
 }
 body #error {
-  color: #a80c0c;
+  color: #f82727;
   font-size: 1.5rem;
   text-align: center;
 }
-body #logout {
-  font-size: 1.5rem;
+body a {
+  text-decoration: none;
+}
+body a #logout, body a #user, body a #users {
   position: absolute;
-  bottom: 10px;
-  right: 10px;
   color: #E7F2EF;
   cursor: pointer;
+  text-align: center;
 }
-body #logout i {
-  font-size: 4rem;
+body a #logout i, body a #user i, body a #users i {
   color: #E7F2EF;
 }
-body #logout:hover {
+body a #logout:hover, body a #user:hover, body a #users:hover {
   color: #680373;
-  font-size: 1.6rem;
+  font-size: 1.1rem;
+}
+body a #logout {
+  bottom: 10px;
+  right: 10px;
+}
+body a #user {
+  top: 10px;
+  right: 10px;
+}
+body a #users {
+  top: 10px;
+  right: 20px;
 }

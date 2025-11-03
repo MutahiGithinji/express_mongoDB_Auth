@@ -130,37 +130,44 @@ body #form-container fieldset a:hover {
   color: #A1C2BD;
   text-decoration: underline;
 }
-body #form-container fieldset .google-sign-up {
+body success-message {
+  font-size: 2rem;
+}
+body #google-message {
+  display: grid;
+  place-items: center;
+}
+body #google-message #google-sign-up {
   align-items: center;
   display: flex;
-  margin: auto;
+  padding: 10px;
   width: fit-content;
 }
-body #form-container fieldset .google-sign-up button {
+body #google-message #google-sign-up a {
+  text-decoration: none;
+}
+body #google-message #google-sign-up a button {
   align-items: center;
   background-color: #fff;
   border: 1px solid #D9A299;
   border-radius: 4px;
-  color: #D9A299;
+  color: #521809;
   display: flex;
   font-size: 1rem;
   height: 50px;
   justify-content: center;
   width: 240px;
 }
-body #form-container fieldset .google-sign-up button:hover {
-  background-color: #F0E4D3;
-  border: 1px solid #D9A299;
-  color: #A0522D;
+body #google-message #google-sign-up a button:hover {
+  background-color: #19183B;
+  border: 1px solid #E7F2EF;
+  color: #E7F2EF;
   cursor: pointer;
 }
-body #form-container fieldset .google-sign-up img {
+body #google-message #google-sign-up img {
   height: 24px;
   margin-right: 10px;
   width: 24px;
-}
-body success-message {
-  font-size: 2rem;
 }
 body #modal {
   background-color: rgba(0, 0, 0, 0.8862745098);
@@ -180,6 +187,6 @@ body #modal #success-message {
   font-size: 2rem;
 }
 body #modal #error-message {
-  color: #f03c3c;
+  color: #f82727;
   font-size: 2rem;
 }

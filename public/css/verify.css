@@ -14,16 +14,19 @@ body {
   height: 100vh;
   position: relative;
 }
-body #message {
-  color: white;
+body .message {
+  color: #E7F2EF;
   font-size: 2rem;
 }
-body #message a {
+body .message a {
   color: #D9A299;
   display: block;
   font-size: 1.5rem;
   text-align: center;
   padding: 10px;
+}
+body .message a:hover {
+  color: white;
 }
 body #cap {
   bottom: 10px;

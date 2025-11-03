@@ -12,11 +12,17 @@
     </head>
 
     <body>
+        <a href="/account">
+            <p id="user">
+                <i class="fa-solid fa-user" style="font-size: 3rem;"></i><br />
+                Account
+            </p>
+        </a>
         <section class="center">
-            <h1>
-                WELCOME <%=user%>
-            </h1>
-            <%if(message !=undefined){%>
+            <%if(success){%>
+                <h1>
+                    WELCOME <%=user%>
+                </h1>
                 <p id="success">
                     <%=message%>
                 </p>
@@ -26,10 +32,12 @@
                     </p>
                     <%}%>
         </section>
-        <p id="logout">
-            <i class="fa-solid fa-arrow-right-from-bracket"></i><br />
-            log out
-        </p>
+        <a href="#">
+            <p id="logout">
+                <i class="fa-solid fa-arrow-right-from-bracket" style="font-size: 3rem;"></i><br />
+                log out
+            </p>
+        </a>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/js/all.min.js"
             integrity="sha512-6BTOlkauINO65nLhXhthZMtepgJSghyimIalb+crKRPhvhmsCdnIuGcVbR5/aQY2A+260iC1OPy1oCdB6pSSwQ=="
             crossorigin="anonymous" referrerpolicy="no-referrer"></script>

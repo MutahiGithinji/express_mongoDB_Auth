@@ -9,19 +9,13 @@
     </head>
 
     <body>
-        <section id="loader-container">
+        <section id="center">
             <%if(success){%>
-                <img src="/assets/imgs/infinity_loader.gif" alt="loader">
-                <p id="message">
-                    <%=message%> <a href="/auth/sign_in">you can proceed to login</a>
-                </p>
-                <p id="cap">Loader gif by <a
-                        href="https://pixabay.com/users/hve56-19607712/?utm_source=link-attribution&utm_medium=referral&utm_campaign=animation&utm_content=16570">Hans
-                        Etholen</a> from <a
-                        href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=animation&utm_content=16570">Pixabay</a>
+                <p class="message">
+                    <%=message%> <a href="/auth/sign_in">go to login</a>
                 </p>
                 <%} else {%>
-                    <p id="message">
+                    <p class="message">
                         <%=message%>
                     </p>
                     <%}%>

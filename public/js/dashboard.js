@@ -6,6 +6,7 @@ const createElement = (type) => document.createElement(type);
 
 //get selectors
 const logoutBtn = element('logout');
+const user = element('user');
 
 //add event listener to logout button
 logoutBtn.addEventListener('click', () => {
@@ -16,8 +17,8 @@ logoutBtn.addEventListener('click', () => {
             //handle success response
             if (response.success) {
                 //redirect to sign in page
-                    globalThis.location.href = '/';
-            }else {
+                globalThis.location.href = '/';
+            } else {
                 console.log("Logout failed:", response.message);
                 alert("Logout failed: " + response.message);
             }
@@ -28,4 +29,4 @@ logoutBtn.addEventListener('click', () => {
             alert("Logout failed: " + response.message);
         }
     });
-})
+});

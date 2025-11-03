@@ -216,19 +216,4 @@ function clearIndicators(input){
 }
 
 //function to close the modal and reset the form
-modal.addEventListener("click", () => { 
-    //  for (const formControl of formControls) {
-    //     if(formControl.classList.contains("error")){
-    //         formControl.classList.remove("error")
-    //     } else {
-    //         formControl.classList.remove("success");
-    //     }
-    // }
-    // submitBtn.disabled = true;
-    // isFormValid = false;
-    // form.reset();
-    // modal.classList.add("hidden");
-
-    //reload the page
-    globalThis.location.reload();
-});
+modal.addEventListener("click", () => globalThis.location.reload());

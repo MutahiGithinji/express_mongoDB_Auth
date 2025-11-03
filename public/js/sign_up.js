@@ -175,6 +175,24 @@ form.addEventListener("submit", (e) => {
                     formContainer.innerHTML = `<p id="success-message">${response.message}</p>`;
                     modal.classList.add("hidden");
                 } else {
+                    if (response.message === 'google signin') { 
+                            formContainer.innerHTML = `
+                            <div id="google-message">
+                            <p id="error-message">This account was created using Google Sign In. Please use Google Sign In.</p>
+                            <b/>
+                            <div id="google-sign-up">
+                            <a href="/auth/google/sign_in">
+                            <button type="button" id="google-sign-up-btn">
+                            <img src="https://www.vectorlogo.zone/logos/google/google-icon.svg" alt="Google logo">
+                            Sign in with Google
+                            </button>
+                            </a>
+                            </div>
+                            </div>`;
+
+                            modal.classList.add("hidden");
+                            return;
+                        }
                     if (response.errorMessages && response.errorMessages.length > 0) { 
                         //there are validation errors from server
                         for (const msg of response.errorMessages) {

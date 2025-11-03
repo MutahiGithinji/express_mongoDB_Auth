@@ -48,7 +48,7 @@ function displaySignUpPage(req, res) {
 async function registerAppUser(req, res) {
     //check for validation errors
     const errors = validationResult(req);
-    if (!errors.isEmpty()) return res.json({ success: false, message: 'Validation errors found', errorMessages: errors.array()[0].msg, detais: req.body });
+    if (!errors.isEmpty()) return res.json({ success: false, message: 'Validation errors found', errorMessages: errors.array()[0].msg, details: req.body });
         
     //no errors : check if user already exists
     const { profileName, username, password } = req.body;
@@ -56,8 +56,11 @@ async function registerAppUser(req, res) {
     try {
         const existingUser = await User.findOne({ username: username });
 
+        //check if found user was created with google outh
+        if ( existingUser && existingUser.googleId != '') return res.json({ success: false, message: 'google signin', errorMessages: []  });
+
         //user already exists
-        if (existingUser) return res.json({ success: false, message: 'A user with the given username already exists. Try using a different one.', errorMessages:[] });
+        if (existingUser) return res.json({ success: false, message: 'A user with the given username already exists. Try using a different one.', errorMessages: [] });
         
         //create token for verification
         const token = cypto.randomBytes(64).toString('hex');
@@ -185,11 +188,15 @@ async function signInAppUser(req, res, next) {
     //extract username and password from request body
     try {
         const { username } = req.body;
+
         //check if user exists
         const foundUser = await User.findOne({ username: username });
         
         //user doesn't exist : return error
         if (!foundUser) return res.json({ success: false, message: 'OOPS!! No user with the given username was found.' });
+
+        //user created with google outh : return error
+        if (foundUser.googleId != '') return res.json({ success: false, message: 'google signin' });
 
         //user found : authenticate user
         try {

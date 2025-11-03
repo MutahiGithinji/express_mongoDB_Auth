@@ -21,5 +21,8 @@ router.get('/', async (req, res) => {
 //Dashboard route
 router.get('/dashboard', myAppControls.checkIfLoggedIn, userController.getAllUsers);
 
+//Account route
+router.get('/account', myAppControls.checkIfLoggedIn, userController.getSingleUser);
+
 //export router
 export default router;

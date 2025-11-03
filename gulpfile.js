@@ -1,5 +1,4 @@
 //import dependencies
-
 import { src, dest, watch, series } from "gulp";
 import * as compiler from "sass";
 import sass from "gulp-sass";

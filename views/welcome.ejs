@@ -5,12 +5,35 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>AUTHAPP | Dashboard</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+            integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+            crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="stylesheet" href="/css/dashboard.css">
     </head>
 
     <body>
-        <h1>Home</h1>
-        <p>Welcome to the Dashboard!</p>
-        <a href="/auth/sign_in">Sign In</a> | <a href="/auth/sign_up">Sign Up</a>
+        <section class="welcome">
+            <div id="wl1">
+                <h1>Home</h1>
+                <p>Welcome to the App!</p>
+                <a href="/auth/sign_in">Sign In</a> <span>|</span> <a href="/auth/sign_up">Create Account</a>
+            </div>
+
+            <div id="google-sign-up">
+                <a href="/auth/google/sign_in">
+                    <button type="button" id="google-sign-up-btn">
+                        <img src="https://www.vectorlogo.zone/logos/google/google-icon.svg" alt="Google logo">
+                        Sign in with Google
+                    </button>
+                </a>
+            </div>
+        </section>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/js/all.min.js"
+            integrity="sha512-6BTOlkauINO65nLhXhthZMtepgJSghyimIalb+crKRPhvhmsCdnIuGcVbR5/aQY2A+260iC1OPy1oCdB6pSSwQ=="
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+            integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     </body>
 
 </html>

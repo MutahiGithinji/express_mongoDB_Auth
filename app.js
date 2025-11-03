@@ -5,7 +5,7 @@ import express, { urlencoded } from 'express';
 import passport from 'passport';
 import session from "express-session";
 import cookieParser from 'cookie-parser';
-import cors from 'cors';
+// import cors from 'cors';
 import { connect } from 'mongoose';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -30,11 +30,11 @@ app.use(urlencoded({ extended: false }));
 app.use(cookieParser());
 
 //enable cors
-app.use(cors({
-    origin: ["http://localhost:80"," https://accounts.google.com"],
-    methods: ["GET", "POST"],
-    credentials: true
-}));
+// app.use(cors({
+//     origin: ["http://localhost:80"," https://accounts.google.com"],
+//     methods: ["GET", "POST"],
+//     credentials: true
+// }));
 
 //import passport config
 import './server/middleware/passport.js';
