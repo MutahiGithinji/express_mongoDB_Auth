@@ -23,10 +23,10 @@ router.route('/sign_in')
     .get(authController.displaySignInPage)
     .post(authController.signInAppUser);
 
-router.get('/google/sign_in', passport.authenticate('google', { scope: ['openid', 'profile', 'email', 'https://www.googleapis.com/auth/userinfo.profile'] }));
+router.get('/google/sign_in', passport.authenticate('google', { scope: [ 'profile', 'email'] }));
     
 //google callback api
-router.get('/google/callback', passport.authenticate('google', { failureRedirect: '/auth/sign_up'}), authController.googleCallBack);
+router.get('/google/callback', passport.authenticate('google', { failureRedirect: '/auth/sign_up' }), authController.googleCallBack);
 
 //reset password using email route
 router.route('/reset_password_email')

@@ -19,25 +19,36 @@ passport.use(new GoogleStrategy({
   clientSecret: CLIENT_SECRET,
   callbackURL: "http://localhost:80/auth/google/callback"
 },
-  async (accessToken, refreshToken, profile, done) => {
-    //check if user already exists in our database
+  async (accessToken, refreshToken, profile, next) => {
     try {
-      const user = await User.findOne({ googleId: profile.id });
+      //check if user already exists in our database
+      //local user:
+      const localUser = await User.findOne({ username: profile.emails[0].value });
+      if (localUser) return next(null,localUser);
       
-      //no user found
-      if (!user) {
-        //create, save and return a new user
-        const newUser = new User({ profileName: profile.displayName, username: profile.emails[0].value, googleId: profile.id, isVerified: true });
-        newUser.save();
-        return done(null, user);
+      try {
+        //google account user:
+        const googleUser = await User.findOne({ googleId: profile.id });
+        
+        //no user found
+        if (!googleUser) {
+          //create, save and return a new user
+          const newUser = new User({ profileName: profile.displayName, username: profile.emails[0].value, googleId: profile.id, isVerified: true });
+          newUser.save();
+          return next(null, newUser);
+        }
+        
+        return next(null, googleUser);
+      } catch (error) {
+        //log and return error
+      console.log(error)
+      return next(error, null,{message: error.message});
       }
-
       //user exists, return user
-      return done(null, user);
     } catch (error) {
       //log and return error
       console.log(error)
-      return done(error, null,{message: error.message});
+      return next(error, null,{message: error.message});
     }
   }
 ));

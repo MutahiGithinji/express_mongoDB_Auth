@@ -87,6 +87,9 @@ async function registerAppUser(req, res) {
             try {
                 await myAppControls.registrationMail(user, token).then(
                     (result) => {
+                        //debug
+                        console.log(result);
+
                         //email sent successfully : return success response
                         setTimeout(() => {
                             user.verificationToken = "";
@@ -95,9 +98,21 @@ async function registerAppUser(req, res) {
 
                     //return success response
                         res.json({ success: true, message: 'Registration successful. A verification email has been sent to your email address. The link expires in 1 hour.', errorMessages: [] });
-                }).catch((error) => {
-                    throw error;
-                });
+                    }).catch((error) => {
+                        //debug
+                        console.log(error);
+
+                        //delete the created user as email sending failed
+                        User.deleteOne({ _id: user._id }, (delErr) => {
+                            if (delErr) {
+                                console.error('Error deleting user after email failure:', delErr);
+                            } else {
+                                console.log('Unverified user deleted after email failure.');
+                            }
+                        });
+                            res.json({ success: false, message: error.message, errorMessages: [] });
+                        // throw error;
+                    });
             } catch (error) {
                 //error sending email : log and return error
                 console.error(error);
@@ -385,4 +400,16 @@ async function logoutAppUser(req, res) {
     });
 };
 
-export default {validate, validateRegistration, displaySignUpPage, registerAppUser, verifyAppUserEmail, displaySignInPage, signInAppUser, googleCallBack, sendResetPasswordEmail, setNewPassword, logoutAppUser};
+export default {
+    validate,
+    validateRegistration,
+    displaySignUpPage,
+    registerAppUser,
+    verifyAppUserEmail,
+    displaySignInPage,
+    signInAppUser,
+    googleCallBack,
+    sendResetPasswordEmail,
+    setNewPassword,
+    logoutAppUser,
+};
